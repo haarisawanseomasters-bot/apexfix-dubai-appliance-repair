@@ -70,8 +70,8 @@ export default function FaqsTestimonialsSection() {
                 <Star
                   key={i}
                   size={18}
-                  fill="#0ea5e9"
-                  color="#0ea5e9"
+                  fill="#ea580c"
+                  color="#ea580c"
                   aria-hidden="true"
                 />
               ))}

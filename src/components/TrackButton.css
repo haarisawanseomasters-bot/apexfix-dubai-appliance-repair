@@ -56,22 +56,22 @@
   height: 600%;
 }
 
-/* Primary (Midnight Navy -> Electric Cyan #0EA5E9 cursor hover) */
+/* Primary (Obsidian -> Copper-Orange #EA580C cursor hover) */
 .track-btn-primary {
-  background: linear-gradient(135deg, #0b1120 0%, #162544 100%);
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
   color: #ffffff;
-  border-color: rgba(14, 165, 233, 0.35);
-  box-shadow: 0 12px 28px -8px rgba(11, 17, 32, 0.4);
+  border-color: rgba(234, 88, 12, 0.4);
+  box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.4);
 }
 
 .track-btn-primary .track-btn-flair::before {
-  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
 }
 
 .track-btn-primary:hover {
   color: #ffffff;
-  border-color: #38bdf8;
-  box-shadow: 0 16px 36px -6px rgba(14, 165, 233, 0.45);
+  border-color: #f97316;
+  box-shadow: 0 16px 36px -6px rgba(234, 88, 12, 0.45);
 }
 
 /* Gold -> Midnight Navy hover */
@@ -89,7 +89,7 @@
   color: #ffffff;
 }
 
-/* Outline Light -> Electric Cyan fill from cursor */
+/* Outline Light -> Copper-Orange fill from cursor */
 .track-btn-outline-light {
   background: rgba(255, 255, 255, 0.06);
   color: #ffffff;
@@ -97,11 +97,11 @@
 }
 
 .track-btn-outline-light .track-btn-flair::before {
-  background: #0ea5e9;
+  background: #ea580c;
 }
 
 .track-btn-outline-light:hover {
-  border-color: #38bdf8;
+  border-color: #f97316;
   color: #ffffff;
 }
 

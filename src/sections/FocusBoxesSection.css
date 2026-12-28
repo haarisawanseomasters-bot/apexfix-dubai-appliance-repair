@@ -35,7 +35,7 @@
 
 .focus-wide {
   grid-column: span 7;
-  background: linear-gradient(135deg, #ffffff 0%, #eef6ff 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #fff7ed 100%);
 }
 
 .focus-normal {
@@ -54,7 +54,7 @@
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: #0284c7;
+  color: #ea580c;
 }
 
 .focus-metric {

@@ -17,7 +17,7 @@
   display: inline-block;
   font-size: 0.88rem;
   font-weight: 700;
-  color: #0284c7;
+  color: #ea580c;
   margin-bottom: 0.85rem;
   letter-spacing: 0.04em;
 }
@@ -42,16 +42,16 @@
   align-items: stretch;
 }
 
-/* Left Highlight Card (Cyan matching site palette) */
+/* Left Highlight Card (Copper-Orange matching site palette) */
 .t-score-card {
-  background: linear-gradient(145deg, #0ea5e9 0%, #0284c7 100%);
+  background: linear-gradient(145deg, #ea580c 0%, #c2410c 100%);
   color: #ffffff;
   border-radius: var(--radius-lg);
   padding: clamp(1.75rem, 3vw, 2.25rem);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 22px 48px -12px rgba(14, 165, 233, 0.38);
+  box-shadow: 0 22px 48px -12px rgba(234, 88, 12, 0.36);
 }
 
 .t-score-avatars-row {
@@ -181,7 +181,7 @@
 .t-author strong {
   display: block;
   font-size: 1rem;
-  color: #0284c7;
+  color: #ea580c;
 }
 
 .t-author small {
