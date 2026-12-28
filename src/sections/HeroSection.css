@@ -197,8 +197,8 @@
   border-radius: 10px;
   display: grid;
   place-items: center;
-  background: rgba(14, 165, 233, 0.2);
-  color: var(--accent-cyan-bright);
+  background: rgba(234, 88, 12, 0.22);
+  color: #fb923c;
 }
 
 .rating-badge {
