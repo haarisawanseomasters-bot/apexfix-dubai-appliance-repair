@@ -56,37 +56,39 @@
   height: 600%;
 }
 
-/* Primary (Cyan -> Deep Navy/Gold hover) */
+/* Primary (#23A455 Green -> Yellow #FACC15 cursor hover) */
 .track-btn-primary {
-  background: linear-gradient(135deg, var(--accent-cyan) 0%, #0284c7 100%);
+  background: linear-gradient(135deg, #23a455 0%, #1a8744 100%);
   color: #ffffff;
-  box-shadow: var(--shadow-cyan-glow);
+  box-shadow: 0 12px 28px -6px rgba(35, 164, 85, 0.42);
 }
 
 .track-btn-primary .track-btn-flair::before {
-  background: #0b1120;
+  background: #facc15;
 }
 
 .track-btn-primary:hover {
-  border-color: var(--accent-cyan-bright);
+  color: #0b1120;
+  border-color: #eab308;
+  box-shadow: 0 14px 32px -6px rgba(250, 204, 21, 0.5);
 }
 
-/* Gold -> Cyan hover */
+/* Yellow -> #23A455 Green hover */
 .track-btn-gold {
-  background: linear-gradient(135deg, var(--accent-gold) 0%, #d97706 100%);
+  background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
   color: #0b1120;
-  box-shadow: 0 12px 28px -6px rgba(245, 158, 11, 0.42);
+  box-shadow: 0 12px 28px -6px rgba(250, 204, 21, 0.42);
 }
 
 .track-btn-gold .track-btn-flair::before {
-  background: #0ea5e9;
+  background: #23a455;
 }
 
 .track-btn-gold:hover {
   color: #ffffff;
 }
 
-/* Outline Light -> Cyan fill from cursor */
+/* Outline Light -> #23A455 fill from cursor */
 .track-btn-outline-light {
   background: rgba(255, 255, 255, 0.05);
   color: #ffffff;
@@ -94,26 +96,26 @@
 }
 
 .track-btn-outline-light .track-btn-flair::before {
-  background: var(--accent-cyan);
+  background: #23a455;
 }
 
 .track-btn-outline-light:hover {
-  border-color: var(--accent-cyan);
+  border-color: #23a455;
   color: #ffffff;
 }
 
-/* Outline Dark -> Navy fill from cursor */
+/* Outline Dark -> #23A455 fill from cursor */
 .track-btn-outline-dark {
   background: transparent;
   color: var(--text-dark-primary);
-  border-color: var(--border-light);
+  border-color: rgba(35, 164, 85, 0.45);
 }
 
 .track-btn-outline-dark .track-btn-flair::before {
-  background: var(--bg-dark);
+  background: #23a455;
 }
 
 .track-btn-outline-dark:hover {
   color: #ffffff;
-  border-color: var(--bg-dark);
+  border-color: #23a455;
 }
