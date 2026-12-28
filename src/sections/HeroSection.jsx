@@ -66,11 +66,11 @@ export default function HeroSection() {
 
           <div className="hero-cutout-stage parallax-hero">
             <img
-              src="./images/hero-washing-navy.png"
-              alt="ApexFix Dubai appliance repair technician in navy uniform sitting beside a front-load washing machine holding a wrench"
+              src="./images/hero-washing-banner.jpg"
+              alt="ApexFix Dubai appliance repair technician sitting beside a front-load washing machine holding a wrench"
               title="ApexFix Dubai Washing Machine Repair Specialist with Wrench"
-              width="1000"
-              height="1000"
+              width="1024"
+              height="1024"
               className="hero-cutout-img"
             />
 

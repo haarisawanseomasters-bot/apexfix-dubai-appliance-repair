@@ -149,10 +149,11 @@
 .hero-cutout-img {
   width: 100%;
   height: auto;
-  max-height: 500px;
-  object-fit: contain;
+  max-height: 490px;
+  object-fit: cover;
+  border-radius: var(--radius-xl);
   margin-inline: auto;
-  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.65));
+  box-shadow: 0 24px 50px -12px rgba(15, 23, 42, 0.35);
 }
 
 .hero-floating-card {
