@@ -56,66 +56,68 @@
   height: 600%;
 }
 
-/* Primary (#23A455 Green -> Yellow #FACC15 cursor hover) */
+/* Primary (Midnight Navy -> Electric Cyan #0EA5E9 cursor hover) */
 .track-btn-primary {
-  background: linear-gradient(135deg, #23a455 0%, #1a8744 100%);
+  background: linear-gradient(135deg, #0b1120 0%, #162544 100%);
   color: #ffffff;
-  box-shadow: 0 12px 28px -6px rgba(35, 164, 85, 0.42);
+  border-color: rgba(14, 165, 233, 0.35);
+  box-shadow: 0 12px 28px -8px rgba(11, 17, 32, 0.4);
 }
 
 .track-btn-primary .track-btn-flair::before {
-  background: #facc15;
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
 }
 
 .track-btn-primary:hover {
-  color: #0b1120;
-  border-color: #eab308;
-  box-shadow: 0 14px 32px -6px rgba(250, 204, 21, 0.5);
+  color: #ffffff;
+  border-color: #38bdf8;
+  box-shadow: 0 16px 36px -6px rgba(14, 165, 233, 0.45);
 }
 
-/* Yellow -> #23A455 Green hover */
+/* Gold -> Midnight Navy hover */
 .track-btn-gold {
-  background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
   color: #0b1120;
-  box-shadow: 0 12px 28px -6px rgba(250, 204, 21, 0.42);
+  box-shadow: 0 12px 28px -6px rgba(245, 158, 11, 0.42);
 }
 
 .track-btn-gold .track-btn-flair::before {
-  background: #23a455;
+  background: #0b1120;
 }
 
 .track-btn-gold:hover {
   color: #ffffff;
 }
 
-/* Outline Light -> #23A455 fill from cursor */
+/* Outline Light -> Electric Cyan fill from cursor */
 .track-btn-outline-light {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.06);
   color: #ffffff;
   border-color: rgba(255, 255, 255, 0.28);
 }
 
 .track-btn-outline-light .track-btn-flair::before {
-  background: #23a455;
+  background: #0ea5e9;
 }
 
 .track-btn-outline-light:hover {
-  border-color: #23a455;
+  border-color: #38bdf8;
   color: #ffffff;
 }
 
-/* Outline Dark -> #23A455 fill from cursor */
+/* Outline Dark -> Warm Dubai Gold #F59E0B fill from cursor */
 .track-btn-outline-dark {
-  background: transparent;
-  color: var(--text-dark-primary);
-  border-color: rgba(35, 164, 85, 0.45);
+  background: #ffffff;
+  color: #0b1120;
+  border-color: rgba(15, 23, 42, 0.22);
 }
 
 .track-btn-outline-dark .track-btn-flair::before {
-  background: #23a455;
+  background: #f59e0b;
 }
 
 .track-btn-outline-dark:hover {
-  color: #ffffff;
-  border-color: #23a455;
+  color: #0b1120;
+  border-color: #f59e0b;
+  box-shadow: 0 12px 28px -6px rgba(245, 158, 11, 0.35);
 }
