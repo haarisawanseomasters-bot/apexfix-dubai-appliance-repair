@@ -149,8 +149,8 @@
 .hero-cutout-img {
   width: 100%;
   height: auto;
-  max-height: 490px;
-  object-fit: cover;
+  max-height: 540px;
+  object-fit: contain;
   border-radius: var(--radius-xl);
   margin-inline: auto;
   box-shadow: 0 24px 50px -12px rgba(15, 23, 42, 0.35);
