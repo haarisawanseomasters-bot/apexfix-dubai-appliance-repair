@@ -1,7 +1,7 @@
 export const BRAND = {
   name: 'ApexFix Dubai',
   tagline: 'Precision Home Appliance Repair Across Dubai',
-  phone: '+971 4 555 0192',
+  phone: '123456790',
   whatsapp: '+971 50 555 0192',
   email: 'dispatch@apexfixdubai.ae',
   address: 'Al Quoz Industrial Area 3, Dubai, UAE',
