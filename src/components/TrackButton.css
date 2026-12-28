@@ -1,0 +1,119 @@
+.track-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1.75rem;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 0.96rem;
+  cursor: pointer;
+  overflow: hidden;
+  border: 1px solid transparent;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s ease,
+    border-color 0.4s ease,
+    color 0.45s ease;
+  isolation: isolate;
+}
+
+.track-btn:hover {
+  transform: translateY(-2px);
+}
+
+.track-btn-label {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.track-btn-flair {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  --x: 50%;
+  --y: 50%;
+}
+
+.track-btn-flair::before {
+  content: '';
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.track-btn:hover .track-btn-flair::before {
+  width: 260%;
+  height: 600%;
+}
+
+/* Primary (Cyan -> Deep Navy/Gold hover) */
+.track-btn-primary {
+  background: linear-gradient(135deg, var(--accent-cyan) 0%, #0284c7 100%);
+  color: #ffffff;
+  box-shadow: var(--shadow-cyan-glow);
+}
+
+.track-btn-primary .track-btn-flair::before {
+  background: #0b1120;
+}
+
+.track-btn-primary:hover {
+  border-color: var(--accent-cyan-bright);
+}
+
+/* Gold -> Cyan hover */
+.track-btn-gold {
+  background: linear-gradient(135deg, var(--accent-gold) 0%, #d97706 100%);
+  color: #0b1120;
+  box-shadow: 0 12px 28px -6px rgba(245, 158, 11, 0.42);
+}
+
+.track-btn-gold .track-btn-flair::before {
+  background: #0ea5e9;
+}
+
+.track-btn-gold:hover {
+  color: #ffffff;
+}
+
+/* Outline Light -> Cyan fill from cursor */
+.track-btn-outline-light {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.track-btn-outline-light .track-btn-flair::before {
+  background: var(--accent-cyan);
+}
+
+.track-btn-outline-light:hover {
+  border-color: var(--accent-cyan);
+  color: #ffffff;
+}
+
+/* Outline Dark -> Navy fill from cursor */
+.track-btn-outline-dark {
+  background: transparent;
+  color: var(--text-dark-primary);
+  border-color: var(--border-light);
+}
+
+.track-btn-outline-dark .track-btn-flair::before {
+  background: var(--bg-dark);
+}
+
+.track-btn-outline-dark:hover {
+  color: #ffffff;
+  border-color: var(--bg-dark);
+}
