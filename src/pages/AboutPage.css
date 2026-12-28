@@ -1,0 +1,202 @@
+.about-page-banner {
+  padding-top: clamp(7.5rem, 11vw, 9.5rem);
+  padding-bottom: clamp(3rem, 5vw, 4.25rem);
+  background-color: #eef3f9;
+  background-image: radial-gradient(rgba(234, 88, 12, 0.1) 1.5px, transparent 1.5px);
+  background-size: 26px 26px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.about-banner-inner {
+  text-align: center;
+  max-width: 720px;
+}
+
+.about-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-dark-secondary);
+  margin-bottom: 1rem;
+  padding: 0.35rem 1rem;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+}
+
+.about-breadcrumb a:hover {
+  color: #ea580c;
+}
+
+.crumb-current {
+  color: #ea580c;
+}
+
+.about-banner-title {
+  font-size: clamp(2.3rem, 4.4vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text-dark-primary);
+  margin-bottom: 1rem;
+}
+
+.about-banner-subtitle {
+  font-size: clamp(1rem, 1.35vw, 1.14rem);
+  color: var(--text-dark-secondary);
+  line-height: 1.65;
+}
+
+/* Distinct About Us Section */
+.about-story-section {
+  background-color: #ffffff;
+}
+
+.about-story-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: center;
+  gap: clamp(2.25rem, 5vw, 4.5rem);
+  margin-bottom: clamp(3.5rem, 6vw, 5rem);
+}
+
+.about-story-frame {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  box-shadow: 0 26px 54px -14px rgba(15, 23, 42, 0.16);
+}
+
+.about-story-img {
+  width: 100%;
+  aspect-ratio: 4 / 4.3;
+  object-fit: cover;
+}
+
+.about-story-badge {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.95rem 1.3rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+  color: #ffffff;
+  box-shadow: 0 16px 32px -8px rgba(234, 88, 12, 0.45);
+}
+
+.about-story-badge strong {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.about-story-badge small {
+  font-size: 0.78rem;
+  opacity: 0.92;
+}
+
+.about-story-lead {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-dark-primary);
+  margin-bottom: 0.9rem;
+}
+
+.about-story-text {
+  font-size: 0.98rem;
+  color: var(--text-dark-secondary);
+  margin-bottom: 1.75rem;
+}
+
+.about-pillars-list {
+  display: grid;
+  gap: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.about-pillar-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.95rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: #f8fafc;
+  border: 1px solid var(--border-light);
+}
+
+.about-pillar-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(234, 88, 12, 0.12);
+  color: #ea580c;
+  flex-shrink: 0;
+}
+
+.about-pillar-row h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-dark-primary);
+  margin-bottom: 0.2rem;
+}
+
+.about-pillar-row p {
+  font-size: 0.88rem;
+  color: var(--text-dark-secondary);
+}
+
+/* 3-Step Process Cards */
+.about-process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.about-process-card {
+  background: #eef3f9;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  transition: transform 0.28s ease, border-color 0.28s ease;
+}
+
+.about-process-card:hover {
+  transform: translateY(-5px);
+  border-color: #ea580c;
+}
+
+.process-num {
+  display: inline-block;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #ea580c;
+  line-height: 1;
+  margin-bottom: 0.75rem;
+}
+
+.about-process-card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-dark-primary);
+  margin-bottom: 0.45rem;
+}
+
+.about-process-card p {
+  font-size: 0.92rem;
+  color: var(--text-dark-secondary);
+}
+
+@media (max-width: 960px) {
+  .about-story-grid,
+  .about-process-grid {
+    grid-template-columns: 1fr;
+  }
+}

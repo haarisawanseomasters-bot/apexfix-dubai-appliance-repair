@@ -14,12 +14,54 @@ import BookingAreasSection from './sections/BookingAreasSection';
 import FocusBoxesSection from './sections/FocusBoxesSection';
 import FaqsTestimonialsSection from './sections/FaqsTestimonialsSection';
 import Footer from './components/Footer';
+import AboutPage from './pages/AboutPage';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
+function parseRoute(hash) {
+  if (hash === '#/about') return '#/about';
+  return '#/';
+}
+
 export default function App() {
   const appRef = useRef(null);
+  const lenisRef = useRef(null);
   const [selectedService, setSelectedService] = useState('');
+  const [currentRoute, setCurrentRoute] = useState(() =>
+    parseRoute(window.location.hash)
+  );
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setCurrentRoute(parseRoute(window.location.hash));
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const handleNavigate = (targetRoute) => {
+    if (targetRoute === '#/about') {
+      window.location.hash = '#/about';
+      setCurrentRoute('#/about');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+
+    if (targetRoute.startsWith('#/#')) {
+      const sectionId = targetRoute.slice(3);
+      window.location.hash = '#/';
+      setCurrentRoute('#/');
+      setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 80);
+      return;
+    }
+
+    window.location.hash = '#/';
+    setCurrentRoute('#/');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   // Smooth scrolling via Lenis synced with GSAP ScrollTrigger
   useEffect(() => {
@@ -28,6 +70,7 @@ export default function App() {
       smoothWheel: true,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     });
+    lenisRef.current = lenis;
 
     lenis.on('scroll', ScrollTrigger.update);
 
@@ -45,75 +88,92 @@ export default function App() {
 
   useGSAP(
     () => {
-      // 1. Hero entrance stagger
-      gsap.from('.hero-anim', {
-        y: 34,
-        opacity: 0,
-        duration: 0.85,
-        stagger: 0.12,
-        ease: 'power3.out',
-        clearProps: 'transform',
-      });
+      ScrollTrigger.refresh();
 
-      // 2. Hero parallax image on scroll
-      gsap.to('.parallax-hero', {
-        yPercent: 10,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '#hero',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      });
+      if (currentRoute === '#/') {
+        gsap.from('.hero-anim', {
+          y: 34,
+          opacity: 0,
+          duration: 0.85,
+          stagger: 0.12,
+          ease: 'power3.out',
+          clearProps: 'transform',
+        });
 
-      // 3. Continuous float on hero badges
-      gsap.to('.hero-float-top', {
-        y: -8,
-        duration: 2.6,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-      });
-      gsap.to('.hero-float-bottom', {
-        y: 8,
-        duration: 3,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-      });
-
-      // 4. About Us opposing vertical scroll motion (Left goes UP, Right goes DOWN)
-      gsap.fromTo(
-        '.about-oval-left',
-        { y: 24 },
-        {
-          y: -48,
+        gsap.to('.parallax-hero', {
+          yPercent: 10,
           ease: 'none',
           scrollTrigger: {
-            trigger: '#about',
-            start: 'top bottom',
+            trigger: '#hero',
+            start: 'top top',
             end: 'bottom top',
-            scrub: 0.8,
+            scrub: true,
           },
-        }
-      );
-      gsap.fromTo(
-        '.about-oval-right',
-        { y: -24 },
-        {
-          y: 48,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '#about',
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 0.8,
-          },
-        }
-      );
+        });
 
-      // 5. Scroll-triggered vertical reveals
+        gsap.to('.hero-float-top', {
+          y: -8,
+          duration: 2.6,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+        });
+        gsap.to('.hero-float-bottom', {
+          y: 8,
+          duration: 3,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+        });
+
+        gsap.fromTo(
+          '.about-oval-left',
+          { y: 24 },
+          {
+            y: -48,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#about',
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.8,
+            },
+          }
+        );
+        gsap.fromTo(
+          '.about-oval-right',
+          { y: -24 },
+          {
+            y: 48,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#about',
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.8,
+            },
+          }
+        );
+
+        gsap.utils.toArray('.gsap-counter').forEach((counterEl) => {
+          const target = Number(counterEl.dataset.target || 0);
+          const obj = { val: 0 };
+          gsap.to(obj, {
+            val: target,
+            duration: 1.8,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: counterEl,
+              start: 'top 88%',
+              once: true,
+            },
+            onUpdate: () => {
+              counterEl.textContent = Math.round(obj.val);
+            },
+          });
+        });
+      }
+
       gsap.utils.toArray('.reveal-up').forEach((el) => {
         gsap.from(el, {
           y: 42,
@@ -129,7 +189,6 @@ export default function App() {
         });
       });
 
-      // 6. Scroll-triggered horizontal slide-ins
       gsap.utils.toArray('.reveal-left').forEach((el) => {
         gsap.from(el, {
           x: -50,
@@ -159,48 +218,36 @@ export default function App() {
           },
         });
       });
-
-      // 7. Scroll-triggered animated counters
-      gsap.utils.toArray('.gsap-counter').forEach((counterEl) => {
-        const target = Number(counterEl.dataset.target || 0);
-        const obj = { val: 0 };
-        gsap.to(obj, {
-          val: target,
-          duration: 1.8,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: counterEl,
-            start: 'top 88%',
-            once: true,
-          },
-          onUpdate: () => {
-            counterEl.textContent = Math.round(obj.val);
-          },
-        });
-      });
     },
-    { scope: appRef }
+    { scope: appRef, dependencies: [currentRoute], revertOnUpdate: true }
   );
 
   return (
     <div ref={appRef} className="app-shell">
-      <Header />
-      <main id="main-content">
-        <HeroSection />
-        <AboutSection />
-        <ServicesSection onSelectService={setSelectedService} />
-        <CtaBanner
-          badge="90-Day Written Warranty"
-          title="Same-Day Repair Across Every Dubai Community"
-          subtitle="Certified technicians stationed across Dubai Marina, Downtown, Palm Jumeirah, and Al Quoz — zero hidden callout fees."
-          primaryLabel="Book Same-Day Slot"
-        />
-        <WhyChooseUsSection />
-        <BookingAreasSection selectedService={selectedService} />
-        <FocusBoxesSection />
-        <FaqsTestimonialsSection />
-      </main>
-      <Footer />
+      <Header currentRoute={currentRoute} onNavigate={handleNavigate} />
+
+      {currentRoute === '#/about' ? (
+        <AboutPage onNavigate={handleNavigate} />
+      ) : (
+        <>
+          <main id="main-content">
+            <HeroSection />
+            <AboutSection />
+            <ServicesSection onSelectService={setSelectedService} />
+            <CtaBanner
+              badge="90-Day Written Warranty"
+              title="Same-Day Repair Across Every Dubai Community"
+              subtitle="Certified technicians stationed across Dubai Marina, Downtown, Palm Jumeirah, and Al Quoz — zero hidden callout fees."
+              primaryLabel="Book Same-Day Slot"
+            />
+            <WhyChooseUsSection />
+            <BookingAreasSection selectedService={selectedService} />
+            <FocusBoxesSection />
+            <FaqsTestimonialsSection />
+          </main>
+          <Footer />
+        </>
+      )}
     </div>
   );
 }

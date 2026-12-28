@@ -9,12 +9,10 @@ export const BRAND = {
 };
 
 export const NAV_LINKS = [
-  { label: 'Home', href: '#hero' },
-  { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Why Us', href: '#why-choose-us' },
-  { label: 'Book & Areas', href: '#booking-areas' },
-  { label: 'Testimonials', href: '#testimonials' },
+  { label: 'Home', route: '#/' },
+  { label: 'About Us', route: '#/about' },
+  { label: 'Services', route: '#/#services', hasDropdown: true },
+  { label: 'Contact Us', route: '#/#booking-areas' },
 ];
 
 export const SERVICES = [

@@ -1,12 +1,13 @@
 import { useState, useEffect } from 'react';
-import { PhoneCall, Wrench, Menu, X, ArrowUpRight } from 'lucide-react';
-import { BRAND, NAV_LINKS } from '../data/siteData';
+import { PhoneCall, Wrench, Menu, X, ArrowUpRight, ChevronDown } from 'lucide-react';
 import TrackButton from './TrackButton';
+import { BRAND, NAV_LINKS, SERVICES } from '../data/siteData';
 import './Header.css';
 
-export default function Header() {
+export default function Header({ currentRoute = '#/', onNavigate }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);
@@ -14,10 +15,26 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const handleLinkClick = (e, targetRoute) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    setServicesOpen(false);
+    if (onNavigate) {
+      onNavigate(targetRoute);
+    } else {
+      window.location.hash = targetRoute;
+    }
+  };
+
   return (
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="container header-inner">
-        <a href="#hero" className="brand-logo" aria-label="ApexFix Dubai Home">
+        <a
+          href="#/"
+          className="brand-logo"
+          aria-label="ApexFix Dubai Home"
+          onClick={(e) => handleLinkClick(e, '#/')}
+        >
           <span className="brand-icon" aria-hidden="true">
             <Wrench size={20} strokeWidth={2.4} />
           </span>
@@ -28,11 +45,59 @@ export default function Header() {
         </a>
 
         <nav className="desktop-nav" aria-label="Primary Navigation">
-          {NAV_LINKS.map((item) => (
-            <a key={item.href} href={item.href} className="nav-link">
-              {item.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((item) => {
+            const isActive =
+              (item.route === '#/' && (currentRoute === '#/' || currentRoute === '')) ||
+              (item.route === '#/about' && currentRoute === '#/about');
+
+            if (item.hasDropdown) {
+              return (
+                <div
+                  key={item.label}
+                  className="nav-dropdown-wrap"
+                  onMouseEnter={() => setServicesOpen(true)}
+                  onMouseLeave={() => setServicesOpen(false)}
+                >
+                  <a
+                    href={item.route}
+                    className={`nav-link nav-dropdown-trigger ${servicesOpen ? 'is-open' : ''}`}
+                    onClick={(e) => handleLinkClick(e, item.route)}
+                  >
+                    <span>{item.label}</span>
+                    <ChevronDown size={15} className="nav-chevron" aria-hidden="true" />
+                  </a>
+
+                  {servicesOpen && (
+                    <div className="nav-dropdown-menu" role="menu">
+                      {SERVICES.map((service) => (
+                        <a
+                          key={service.id}
+                          href="#/#services"
+                          className="dropdown-service-link"
+                          role="menuitem"
+                          onClick={(e) => handleLinkClick(e, '#/#services')}
+                        >
+                          <span>{service.title}</span>
+                          <small>{service.badgeText}</small>
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            }
+
+            return (
+              <a
+                key={item.label}
+                href={item.route}
+                className={`nav-link ${isActive ? 'is-active' : ''}`}
+                onClick={(e) => handleLinkClick(e, item.route)}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="header-actions">
@@ -40,7 +105,12 @@ export default function Header() {
             <PhoneCall size={16} aria-hidden="true" />
             <span>{BRAND.phone}</span>
           </a>
-          <TrackButton href="#booking-areas" variant="primary" className="header-cta">
+          <TrackButton
+            href="#/#booking-areas"
+            variant="primary"
+            className="header-cta"
+            onClick={(e) => handleLinkClick(e, '#/#booking-areas')}
+          >
             <span>Book Repair</span>
             <ArrowUpRight size={17} aria-hidden="true" />
           </TrackButton>
@@ -58,22 +128,46 @@ export default function Header() {
 
       {mobileOpen && (
         <nav className="mobile-drawer" aria-label="Mobile Navigation">
-          {NAV_LINKS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="mobile-nav-link"
-              onClick={() => setMobileOpen(false)}
-            >
-              {item.label}
-            </a>
-          ))}
           <a
-            href="#booking-areas"
-            className="btn btn-primary"
-            onClick={() => setMobileOpen(false)}
+            href="#/"
+            className="mobile-nav-link"
+            onClick={(e) => handleLinkClick(e, '#/')}
           >
-            Book Same-Day Repair
+            Home
+          </a>
+          <a
+            href="#/about"
+            className="mobile-nav-link"
+            onClick={(e) => handleLinkClick(e, '#/about')}
+          >
+            About Us
+          </a>
+          <div className="mobile-services-group">
+            <a
+              href="#/#services"
+              className="mobile-nav-link"
+              onClick={(e) => handleLinkClick(e, '#/#services')}
+            >
+              Services
+            </a>
+            <div className="mobile-sublinks">
+              {SERVICES.map((s) => (
+                <a
+                  key={s.id}
+                  href="#/#services"
+                  onClick={(e) => handleLinkClick(e, '#/#services')}
+                >
+                  {s.title}
+                </a>
+              ))}
+            </div>
+          </div>
+          <a
+            href="#/#booking-areas"
+            className="mobile-nav-link"
+            onClick={(e) => handleLinkClick(e, '#/#booking-areas')}
+          >
+            Contact Us
           </a>
         </nav>
       )}
