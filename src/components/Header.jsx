@@ -1,8 +1,32 @@
 import { useState, useEffect } from 'react';
-import { PhoneCall, Wrench, Menu, X, ArrowUpRight, ChevronDown } from 'lucide-react';
+import {
+  PhoneCall,
+  Wrench,
+  Menu,
+  X,
+  ArrowUpRight,
+  ChevronDown,
+  WashingMachine,
+  RefreshCw,
+  Flame,
+  Utensils,
+  Snowflake,
+} from 'lucide-react';
 import TrackButton from './TrackButton';
 import { BRAND, NAV_LINKS, SERVICES } from '../data/siteData';
 import './Header.css';
+
+const SERVICE_ICONS = {
+  'washing-machine-repair': WashingMachine,
+  'washer-dryer-repair': RefreshCw,
+  'cooking-range-repair': Flame,
+  'dishwasher-repair': Utensils,
+  'fridge-repair': Snowflake,
+};
+
+const DROPDOWN_SERVICES = SERVICES.filter(
+  (s) => s.id !== 'home-appliances-repair'
+);
 
 export default function Header({ currentRoute = '#/', onNavigate }) {
   const [scrolled, setScrolled] = useState(false);
@@ -68,19 +92,45 @@ export default function Header({ currentRoute = '#/', onNavigate }) {
                   </a>
 
                   {servicesOpen && (
-                    <div className="nav-dropdown-menu" role="menu">
-                      {SERVICES.map((service) => (
+                    <div className="nav-mega-dropdown" role="menu">
+                      <div className="mega-services-grid">
+                        {DROPDOWN_SERVICES.map((service) => {
+                          const Icon = SERVICE_ICONS[service.id] || Wrench;
+                          return (
+                            <a
+                              key={service.id}
+                              href="#/#services"
+                              className="mega-service-item"
+                              role="menuitem"
+                              onClick={(e) => handleLinkClick(e, '#/#services')}
+                            >
+                              <span className="mega-item-icon" aria-hidden="true">
+                                <Icon size={17} />
+                              </span>
+                              <div>
+                                <strong>{service.title}</strong>
+                                <p>{service.description}</p>
+                              </div>
+                            </a>
+                          );
+                        })}
+                      </div>
+
+                      <div className="mega-cta-panel">
+                        <span className="mega-cta-phone-icon" aria-hidden="true">
+                          <PhoneCall size={22} />
+                        </span>
+                        <div>
+                          <strong>Need it today?</strong>
+                          <p>Call now to check the next available Dubai visit.</p>
+                        </div>
                         <a
-                          key={service.id}
-                          href="#/#services"
-                          className="dropdown-service-link"
-                          role="menuitem"
-                          onClick={(e) => handleLinkClick(e, '#/#services')}
+                          href={`tel:${BRAND.phone.replace(/\s+/g, '')}`}
+                          className="mega-cta-number"
                         >
-                          <span>{service.title}</span>
-                          <small>{service.badgeText}</small>
+                          {BRAND.phone}
                         </a>
-                      ))}
+                      </div>
                     </div>
                   )}
                 </div>
@@ -151,7 +201,7 @@ export default function Header({ currentRoute = '#/', onNavigate }) {
               Services
             </a>
             <div className="mobile-sublinks">
-              {SERVICES.map((s) => (
+              {DROPDOWN_SERVICES.map((s) => (
                 <a
                   key={s.id}
                   href="#/#services"
