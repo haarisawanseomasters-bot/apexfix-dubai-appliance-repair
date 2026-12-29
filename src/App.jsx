@@ -134,7 +134,11 @@ export default function App() {
     if (targetRoute === '#/about' || SERVICE_ROUTES.has(targetRoute)) {
       window.location.hash = targetRoute;
       setCurrentRoute(targetRoute);
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0, { immediate: true });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
       return;
     }
 
@@ -144,14 +148,24 @@ export default function App() {
       setCurrentRoute('#/');
       setTimeout(() => {
         const el = document.getElementById(sectionId);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }, 80);
+        if (el) {
+          if (lenisRef.current) {
+            lenisRef.current.scrollTo(el);
+          } else {
+            el.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      }, 90);
       return;
     }
 
     window.location.hash = '#/';
     setCurrentRoute('#/');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   // Smooth scrolling via Lenis synced with GSAP ScrollTrigger

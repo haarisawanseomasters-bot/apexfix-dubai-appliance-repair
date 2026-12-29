@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
@@ -20,6 +20,10 @@ export default function ServiceDetailPage({
   onSelectService,
 }) {
   const [openFaq, setOpenFaq] = useState(0);
+
+  useEffect(() => {
+    setOpenFaq(0);
+  }, [serviceId]);
   const page = SERVICE_PAGES[serviceId] || SERVICE_PAGES['washing-machine-repair'];
   const HeroIcon = page.hero.icon;
 
