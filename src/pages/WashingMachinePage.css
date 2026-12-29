@@ -1,3 +1,27 @@
+.washer-hero-section {
+  position: relative;
+  overflow: hidden;
+  padding-top: 72px;
+  padding-bottom: 0;
+}
+
+.washer-hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: stretch;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  min-height: 580px;
+}
+
+.washer-hero-copy {
+  padding-block: clamp(3.5rem, 6vw, 5.25rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
 .washer-hero-checklist {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -13,11 +37,48 @@
   color: var(--text-dark-primary);
 }
 
-.washer-hero-img {
-  border-radius: var(--radius-xl);
-  aspect-ratio: 16 / 11;
+.washer-hero-visual-flush {
+  position: relative;
+  align-self: stretch;
+  min-height: 440px;
+  overflow: hidden;
+  border-left: 3px solid rgba(234, 88, 12, 0.45);
+  box-shadow: -16px 0 40px -12px rgba(15, 23, 42, 0.18);
+}
+
+.washer-hero-flush-img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  box-shadow: 0 26px 52px -14px rgba(15, 23, 42, 0.28);
+  display: block;
+}
+
+.washer-flush-badge {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: rgba(7, 14, 26, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(234, 88, 12, 0.4);
+  box-shadow: 0 18px 36px -10px rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+}
+
+.washer-flush-badge strong {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.washer-flush-badge small {
+  display: block;
+  font-size: 0.78rem;
+  color: #94a3b8;
 }
 
 /* 2. 50/50 Split Overview */
@@ -486,12 +547,19 @@
 }
 
 @media (max-width: 980px) {
+  .washer-hero-grid,
   .washer-overview-panel,
   .washer-faults-grid,
   .washer-types-grid,
   .washer-process-grid,
   .washer-closing-grid {
     grid-template-columns: 1fr;
+  }
+
+  .washer-hero-visual-flush {
+    border-left: none;
+    border-top: 3px solid rgba(234, 88, 12, 0.45);
+    min-height: 360px;
   }
 
   .washer-process-col {

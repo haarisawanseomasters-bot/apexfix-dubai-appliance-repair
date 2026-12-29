@@ -162,14 +162,14 @@ export default function WashingMachinePage({ onNavigate, onSelectService }) {
 
   return (
     <main id="washer-page-main">
-      {/* 1. Asymmetric 2-Column Hero Banner */}
-      <section className="section-light hero-section hero-counter-bg">
+      {/* 1. Asymmetric 2-Column Hero Banner (Flush Top-to-Bottom Image) */}
+      <section className="section-light washer-hero-section hero-counter-bg">
         <div className="hero-bg-glow hero-glow-1" aria-hidden="true" />
         <div className="hero-bg-glow hero-glow-2" aria-hidden="true" />
         <div className="hero-grid-pattern" aria-hidden="true" />
 
-        <div className="container hero-grid">
-          <div className="hero-content">
+        <div className="container washer-hero-grid">
+          <div className="washer-hero-copy">
             <div className="eyebrow-pill hero-anim">
               <WashingMachine size={14} aria-hidden="true" />
               <span>Washing Machine Repair in Dubai • Same-Day Dispatch</span>
@@ -225,27 +225,20 @@ export default function WashingMachinePage({ onNavigate, onSelectService }) {
             </div>
           </div>
 
-          <div className="hero-visual">
-            <div className="hero-studio-rings" aria-hidden="true">
-              <span className="ring ring-1" />
-              <span className="ring ring-2" />
-            </div>
-
-            <div className="hero-cutout-stage parallax-hero">
-              <img
-                src="./images/service-washing-machine.jpg"
-                alt="ApexFix Dubai technician inspecting a front-load washing machine in a Dubai home"
-                title="Washing Machine Repair Specialist in Dubai — ApexFix Dubai"
-                width="1280"
-                height="720"
-                className="hero-cutout-img washer-hero-img"
-              />
-              <div className="hero-floating-card hero-float-bottom">
-                <div className="rating-badge">OEM</div>
-                <div>
-                  <strong>Upfront Assessment</strong>
-                  <small>Review diagnostic findings &amp; fixed quote first</small>
-                </div>
+          <div className="washer-hero-visual-flush">
+            <img
+              src="./images/service-washing-machine.jpg"
+              alt="ApexFix Dubai technician inspecting a front-load washing machine in a Dubai home"
+              title="Washing Machine Repair Specialist in Dubai — ApexFix Dubai"
+              width="1280"
+              height="720"
+              className="washer-hero-flush-img"
+            />
+            <div className="washer-flush-badge">
+              <div className="rating-badge">OEM</div>
+              <div>
+                <strong>Upfront Assessment</strong>
+                <small>Review diagnostic findings &amp; fixed quote first</small>
               </div>
             </div>
           </div>
