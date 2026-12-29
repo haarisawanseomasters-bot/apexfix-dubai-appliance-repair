@@ -14,7 +14,7 @@ export default function HeroSection() {
         <div className="hero-content">
           <div className="eyebrow-pill hero-anim">
             <Clock size={14} aria-hidden="true" />
-            <span>Same-Day Appliance Repair in Dubai • 60-Min Dispatch</span>
+            <span>DED-Licensed Appliance Repair in Dubai • 60-Min Dispatch</span>
           </div>
 
           <h1 className="hero-title hero-anim">
@@ -24,9 +24,10 @@ export default function HeroSection() {
           </h1>
 
           <p className="hero-subtitle hero-anim">
-            From washing machines and washer dryers to built-in fridges, dishwashers, and
-            cooking ranges — our Dubai specialists arrive with precision tools and genuine OEM
-            parts to fix your appliance the same day.
+            When a washing machine stops mid-cycle or a refrigerator loses cooling, you need
+            a technician who arrives on time and fixes it properly. Our uniformed Dubai
+            engineers bring factory-grade diagnostics, genuine OEM parts, and a clear upfront
+            quote straight to your doorstep.
           </p>
 
           <div className="hero-cta-row hero-anim">
@@ -45,7 +46,7 @@ export default function HeroSection() {
           <div className="hero-trust-row hero-anim">
             <div className="trust-item">
               <CheckCircle2 size={18} className="text-cyan" aria-hidden="true" />
-              <span>No Hidden Fees</span>
+              <span>Upfront AED Quote</span>
             </div>
             <div className="trust-item">
               <ShieldCheck size={18} className="text-gold" aria-hidden="true" />
@@ -53,7 +54,7 @@ export default function HeroSection() {
             </div>
             <div className="trust-item">
               <Star size={18} className="text-gold" aria-hidden="true" />
-              <span>4.9/5 Dubai Rating</span>
+              <span>4.9/5 Rated in Dubai</span>
             </div>
           </div>
         </div>

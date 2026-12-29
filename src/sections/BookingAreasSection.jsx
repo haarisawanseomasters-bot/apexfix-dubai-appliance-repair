@@ -43,11 +43,11 @@ export default function BookingAreasSection({ selectedService }) {
             <span>Same-Day Booking &amp; Dubai Coverage</span>
           </div>
           <h2 className="section-title">
-            Book a Technician &amp; Explore <span className="text-cyan">Dubai Areas We Serve</span>
+            Book Same-Day Repair &amp; <span className="text-cyan">Dubai Areas We Serve</span>
           </h2>
           <p className="section-subtitle">
-            Exclusively serving Dubai communities — select your neighborhood below to preview
-            it on Google Maps and book instant same-day dispatch.
+            Exclusively serving Dubai residential communities — select your neighborhood to
+            check live arrival time and book a certified technician to your doorstep.
           </p>
         </div>
 
@@ -55,9 +55,9 @@ export default function BookingAreasSection({ selectedService }) {
           {/* Left: Booking Form */}
           <div className="booking-card reveal-left">
             <div>
-              <h3>Request Same-Day Dubai Dispatch</h3>
+              <h3>Book Your Dubai Technician</h3>
               <p className="booking-sub">
-                Inspection fee waived when you proceed with the repair.
+                Clear upfront AED quote before work starts—inspection fee waived on repair approval.
               </p>
             </div>
 

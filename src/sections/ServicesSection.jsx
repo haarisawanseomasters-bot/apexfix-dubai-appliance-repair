@@ -13,12 +13,12 @@ export default function ServicesSection({ onSelectService, onNavigate }) {
               <span>Our Core Dubai Services</span>
             </div>
             <h2 className="section-title">
-              6 Specialized <span className="text-cyan">Appliance Repair</span> Solutions
+              6 Specialized <span className="text-cyan">Home Appliance Repair</span> Services
             </h2>
           </div>
           <p className="section-subtitle">
-            Every repair is performed inside your Dubai home or villa using factory-calibrated
-            diagnostic tools and genuine OEM spare parts.
+            Every repair is completed inside your Dubai apartment or villa using digital
+            diagnostics, protective floor mats, and genuine OEM spare parts.
           </p>
         </div>
 

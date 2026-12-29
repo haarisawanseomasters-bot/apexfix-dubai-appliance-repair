@@ -256,9 +256,9 @@ export default function App() {
             />
             <CtaBanner
               badge="90-Day Written Warranty"
-              title="Same-Day Repair Across Every Dubai Community"
-              subtitle="Certified technicians stationed across Dubai Marina, Downtown, Palm Jumeirah, and Al Quoz — zero hidden callout fees."
-              primaryLabel="Book Same-Day Slot"
+              title="Need Same-Day Appliance Repair in Dubai?"
+              subtitle="Certified mobile workshops stationed across Dubai Marina, Downtown Dubai, Palm Jumeirah, and Al Quoz — upfront AED quote with zero hidden fees."
+              primaryLabel="Book Your Technician"
             />
             <WhyChooseUsSection />
             <BookingAreasSection selectedService={selectedService} />

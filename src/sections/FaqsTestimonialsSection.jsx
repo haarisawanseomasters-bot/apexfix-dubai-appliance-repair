@@ -21,17 +21,17 @@ export default function FaqsTestimonialsSection() {
         {/* Top Row: Reference Image 1 Header */}
         <div className="t-ref-top reveal-up">
           <div>
-            <span className="t-bracket-tag">[ Testimonials ]</span>
+            <span className="t-bracket-tag">[ Verified Dubai Reviews ]</span>
             <h2 className="section-title t-ref-heading">
-              Read What Our Clients
+              Trusted by Homeowners
               <br />
-              Say About Our Work
+              Across Dubai
             </h2>
           </div>
           <p className="t-ref-intro">
-            Every repair in Dubai is backed by transparent communication, genuine OEM spare
-            parts, and a written 90-day warranty. See why homeowners across Dubai trust
-            ApexFix.
+            Every doorstep appliance repair in Dubai is backed by transparent communication,
+            genuine OEM spare parts, and a written 90-day warranty. Read what residents say
+            about working with ApexFix.
           </p>
         </div>
 

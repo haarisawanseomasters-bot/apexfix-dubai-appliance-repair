@@ -49,17 +49,17 @@ export default function AboutSection() {
           </div>
 
           <h2 className="section-title">
-            Comprehensive Home <span className="text-cyan">Appliance Repair</span> in Dubai.
+            Trusted Home <span className="text-cyan">Appliance Engineering</span> Across Dubai
           </h2>
 
           <p className="section-subtitle about-center-copy">
-            Welcome to ApexFix Dubai — your trusted engineering partner for same-day washing
-            machine, fridge, dishwasher, and cooking range repair across every Dubai
-            community with genuine OEM parts.
+            Since 2014, homeowners and property managers from Dubai Marina and Palm Jumeirah
+            to Arabian Ranches have relied on ApexFix Dubai for punctual doorstep service,
+            transparent diagnostics, and lasting OEM repairs.
           </p>
 
           <TrackButton href="#services" variant="primary">
-            <span>Explore Services</span>
+            <span>Explore Our Services</span>
             <ArrowUpRight size={17} aria-hidden="true" />
           </TrackButton>
         </div>
@@ -83,10 +83,10 @@ export default function AboutSection() {
       <div className="about-counter-strip">
         <div className="container counter-strip-grid">
           <div className="counter-intro reveal-up">
-            <h3>Your Home Time Matters</h3>
+            <h3>Built on Punctuality &amp; Proof</h3>
             <p>
-              Since 2014, ApexFix has pioneered rapid, transparent appliance engineering across
-              Dubai’s residential communities.
+              Over a decade of in-home appliance maintenance in Dubai — backed by stocked
+              service vans and a written 90-day warranty on every job.
             </p>
             <a href="#booking-areas" className="counter-link">
               Book Same-Day Dispatch

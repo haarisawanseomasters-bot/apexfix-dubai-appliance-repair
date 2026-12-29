@@ -22,7 +22,7 @@ export const SERVICES = [
     shortTag: 'Front & Top Load',
     badgeText: 'Same-Day Fix',
     description:
-      'Drum bearing replacement, drain pump clearing, PCB diagnostics, and spin-cycle calibration for Bosch, LG, Siemens, Samsung, and Miele.',
+      'On-site diagnosis and repair for washing machines not draining, failing to spin, leaking water, or showing door-lock and PCB errors across Bosch, Siemens, LG, Samsung, and Miele.',
     image: './images/service-washing-machine.jpg',
     alt: 'ApexFix Dubai technician in midnight navy and cyan uniform repairing a front-load washing machine drum',
     imgTitle: 'Washing Machine Repair Specialist in Dubai — ApexFix Dubai',
@@ -34,7 +34,7 @@ export const SERVICES = [
     shortTag: 'Combo & Heat-Pump',
     badgeText: 'OEM Parts',
     description:
-      'Heating element replacement, condenser cleaning, airflow sensor repair, and moisture control for stacked and built-in washer dryers.',
+      'Specialized care for combo and heat-pump washer dryers that leave clothes damp, overheat, or clog — including condenser deep cleaning and NTC thermal sensor replacement.',
     image: './images/service-washing-machine.jpg',
     alt: 'Certified technician in navy and cyan uniform servicing a stacked washer-dryer unit in Dubai Marina',
     imgTitle: 'Washer Dryer Repair Service Dubai — ApexFix Dubai',
@@ -46,7 +46,7 @@ export const SERVICES = [
     shortTag: 'Gas, Electric & Induction',
     badgeText: 'Safety Certified',
     description:
-      'Safe gas burner ignition repair, thermostat calibration, oven heating element replacement, and induction coil diagnostics.',
+      'Safety-checked repair for gas burners failing to ignite, oven thermostats drifting, and induction hob faults across Smeg, Teka, Elba, La Germania, and Bosch.',
     image: './images/hero-technician.jpg',
     alt: 'Technician in navy blue and cyan uniform calibrating a stainless steel cooking range in a Dubai kitchen',
     imgTitle: 'Cooking Range & Oven Repair Dubai — ApexFix Dubai',
@@ -58,7 +58,7 @@ export const SERVICES = [
     shortTag: 'Built-In & Freestanding',
     badgeText: '60-Min Dispatch',
     description:
-      'Water inlet valve replacement, spray-arm pressure restoration, leak sealing, and heating pump repair for spotless cycles.',
+      'Clean, cabinet-safe service for integrated and freestanding dishwashers with standing water, E15/E24 error codes, weak spray pressure, or poor drying.',
     image: './images/service-fridge.jpg',
     alt: 'Appliance specialist in navy and cyan uniform repairing a built-in stainless steel dishwasher in Dubai',
     imgTitle: 'Dishwasher Repair Technician Dubai — ApexFix Dubai',
@@ -70,7 +70,7 @@ export const SERVICES = [
     shortTag: 'French Door & Side-by-Side',
     badgeText: '24/7 Emergency',
     description:
-      'Compressor diagnostics, eco-friendly refrigerant recharge, defrost heater replacement, and smart cooling board repair.',
+      'Priority 24/7 cooling restoration for warm fridges, inverter compressor faults, defrost heater failures, ice maker jams, and eco-friendly refrigerant recharging.',
     image: './images/service-fridge.jpg',
     alt: 'Technician in midnight navy uniform with cyan trim testing a French-door refrigerator compressor with a multimeter',
     imgTitle: 'Refrigerator & Freezer Repair Dubai — ApexFix Dubai',
@@ -82,7 +82,7 @@ export const SERVICES = [
     shortTag: 'Complete Kitchen Suite',
     badgeText: '90-Day Warranty',
     description:
-      'End-to-end care for built-in coffee machines, microwaves, wine coolers, range hoods, and smart home kitchen appliances.',
+      'Dedicated maintenance and repair for built-in microwaves, integrated coffee machines, cooker hoods, and wine coolers in Dubai apartments and villas.',
     image: './images/hero-technician.jpg',
     alt: 'ApexFix Dubai technician in navy and cyan uniform inspecting built-in smart home kitchen appliances',
     imgTitle: 'Complete Home Appliances Repair in Dubai — ApexFix Dubai',
@@ -93,38 +93,38 @@ export const SERVICES = [
 export const FOCUS_BOXES = [
   {
     id: 'dispatch',
-    badge: '01 / SPEED',
+    badge: '01 / RAPID ARRIVAL',
     title: '60-Minute Dubai Dispatch',
     metric: '60 Min',
     description:
-      'GPS-routed mobile workshops stationed across Dubai Marina, Al Quoz, and Deira reach your doorstep fast.',
+      'GPS-routed mobile workshops stationed in Al Quoz, Dubai Marina, and Deira reach your doorstep fast—even during peak hours.',
     span: 'wide',
   },
   {
     id: 'oem',
-    badge: '02 / QUALITY',
+    badge: '02 / FACTORY GRADE',
     title: '100% Genuine OEM Parts',
     metric: 'OEM',
     description:
-      'Factory-grade spare parts stocked in every van for Bosch, Siemens, Miele, LG, Samsung, Whirlpool, and Teka.',
+      'Original manufacturer spare parts stocked inside every van for Bosch, Siemens, Miele, LG, Samsung, Whirlpool, and Teka.',
     span: 'normal',
   },
   {
     id: 'warranty',
-    badge: '03 / GUARANTEE',
-    title: '90-Day Repair Warranty',
+    badge: '03 / PEACE OF MIND',
+    title: '90-Day Written Warranty',
     metric: '90 Days',
     description:
-      'Every repair includes a written 90-day parts and labor guarantee — if the same fault returns, we fix it free.',
+      'Every repair includes a documented 90-day parts and workmanship guarantee—if the same fault returns, we resolve it free.',
     span: 'normal',
   },
   {
     id: 'pricing',
-    badge: '04 / TRANSPARENCY',
-    title: 'Upfront AED Pricing',
+    badge: '04 / ZERO SURPRISES',
+    title: 'Upfront AED Quote First',
     metric: '0 Hidden',
     description:
-      'Clear written quote before any wrench turns. Inspection fee waived when you proceed with the repair.',
+      'You review the exact diagnostic findings and fixed AED price before any repair starts. Inspection fee waived upon repair approval.',
     span: 'wide',
   },
 ];

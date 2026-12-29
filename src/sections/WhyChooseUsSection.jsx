@@ -5,23 +5,23 @@ import './WhyChooseUsSection.css';
 const REASONS = [
   {
     icon: Shield,
-    title: 'Zero-Risk 90-Day Warranty',
-    text: 'Written parts and workmanship guarantee on every Dubai repair.',
+    title: '90-Day Written Warranty',
+    text: 'Every replaced OEM component and calibration is backed by a documented 90-day Dubai service guarantee.',
   },
   {
     icon: Cpu,
     title: 'Digital Fault Diagnostics',
-    text: 'Factory-calibrated multimeters and PCB testers—zero guesswork.',
+    text: 'We pinpoint exact electrical and mechanical faults using factory-calibrated meters—zero trial-and-error.',
   },
   {
     icon: BadgeCheck,
-    title: 'Uniformed Dubai Engineers',
-    text: 'Vetted, DED-licensed specialists respectful of luxury interiors.',
+    title: 'DED-Licensed Engineers',
+    text: 'In-house, uniformed specialists trained to work cleanly around luxury Dubai kitchens and flooring.',
   },
   {
     icon: Zap,
-    title: '60-Minute Rapid Arrival',
-    text: 'GPS-dispatched vans stationed across Marina, Al Quoz & Deira.',
+    title: '60-Minute Dubai Dispatch',
+    text: 'GPS-routed mobile workshops stationed across Dubai Marina, Al Quoz, and Deira for rapid arrival.',
   },
 ];
 
@@ -65,12 +65,12 @@ export default function WhyChooseUsSection() {
           </div>
 
           <h2 className="section-title">
-            We Combine <span className="text-cyan">Precision Engineering</span> With Same-Day Care
+            Why Dubai Homeowners Trust <span className="text-cyan">ApexFix Engineers</span>
           </h2>
 
           <p className="section-subtitle">
-            Homeowners and property managers across Dubai trust our uniformed technicians for
-            fast diagnostics, genuine OEM parts, and spotless service inside your home.
+            We protect your home, your time, and your appliances—delivering honest upfront
+            diagnostics, genuine OEM parts, and spotless doorstep service across Dubai.
           </p>
 
           <div className="why-light-cards">
