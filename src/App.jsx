@@ -22,6 +22,18 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const SERVICE_ROUTES = new Set(Object.keys(SERVICE_PAGES).map((id) => `#/${id}`));
 
+const HOME_SEO = {
+  title: 'ApexFix Dubai — Trusted Same-Day Home Appliance Repair in Dubai',
+  description:
+    'Book trusted same-day home appliance repair in Dubai. DED-licensed technicians for washing machines, washer dryers, cooking ranges, dishwashers, and fridges with genuine OEM parts and a 90-day written warranty.',
+};
+
+const ABOUT_SEO = {
+  title: 'About ApexFix Dubai — DED-Licensed Appliance Engineers Since 2014',
+  description:
+    'Meet ApexFix Dubai: 12+ years of trusted home appliance engineering in Dubai. In-house uniformed technicians, stocked mobile workshops, and a 90-day written warranty.',
+};
+
 function parseRoute(hash) {
   if (hash === '#/about') return '#/about';
   if (SERVICE_ROUTES.has(hash)) return hash;
@@ -43,6 +55,80 @@ export default function App() {
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
+
+  // Dynamic On-Page SEO: Title, Meta Description, OG tags & JSON-LD Schema per route
+  useEffect(() => {
+    const serviceId = SERVICE_ROUTES.has(currentRoute) ? currentRoute.slice(2) : null;
+    const servicePage = serviceId ? SERVICE_PAGES[serviceId] : null;
+
+    const seo =
+      currentRoute === '#/about'
+        ? ABOUT_SEO
+        : servicePage?.seo || HOME_SEO;
+
+    document.title = seo.title;
+
+    const setMeta = (selector, attr, val) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute(attr, val);
+    };
+    setMeta('meta[name="description"]', 'content', seo.description);
+    setMeta('meta[property="og:title"]', 'content', seo.title);
+    setMeta('meta[property="og:description"]', 'content', seo.description);
+
+    // Inject per-page Service + FAQPage JSON-LD Schema
+    let schemaEl = document.getElementById('dynamic-page-schema');
+    if (!schemaEl) {
+      schemaEl = document.createElement('script');
+      schemaEl.id = 'dynamic-page-schema';
+      schemaEl.type = 'application/ld+json';
+      document.head.appendChild(schemaEl);
+    }
+
+    if (servicePage) {
+      schemaEl.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'Service',
+            serviceType: `${servicePage.serviceTitle} in Dubai`,
+            provider: {
+              '@type': 'LocalBusiness',
+              name: 'ApexFix Dubai',
+              telephone: '123456790',
+              areaServed: 'Dubai, UAE',
+            },
+            description: seo.description,
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: servicePage.closing.faqs.map((faq) => ({
+              '@type': 'Question',
+              name: faq.q,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: faq.a,
+              },
+            })),
+          },
+        ],
+      });
+    } else if (currentRoute === '#/about') {
+      schemaEl.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'AboutPage',
+        name: seo.title,
+        description: seo.description,
+      });
+    } else {
+      schemaEl.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: 'ApexFix Dubai',
+        url: 'https://haarisawanseomasters-bot.github.io/apexfix-dubai-appliance-repair/',
+      });
+    }
+  }, [currentRoute]);
 
   const handleNavigate = (targetRoute) => {
     if (targetRoute === '#/about' || SERVICE_ROUTES.has(targetRoute)) {

@@ -23,6 +23,11 @@ export const SERVICE_PAGES = {
     id: 'washing-machine-repair',
     serviceTitle: 'Washing Machine Repair',
     route: '#/washing-machine-repair',
+    seo: {
+      title: 'Washing Machine Repair in Dubai — Same-Day Doorstep Fix | ApexFix',
+      description:
+        'Book certified washing machine repair in Dubai. We fix drainage, spin, leak, door-lock, and PCB faults for Bosch, Siemens, LG, Samsung, and Miele with a 90-day warranty.',
+    },
     sectionOrder: ['hero', 'overview', 'faults', 'types', 'process', 'closing'],
     hero: {
       icon: WashingMachine,
@@ -205,6 +210,11 @@ export const SERVICE_PAGES = {
     id: 'washer-dryer-repair',
     serviceTitle: 'Washer Dryer Repair',
     route: '#/washer-dryer-repair',
+    seo: {
+      title: 'Washer Dryer Repair in Dubai — Combo & Heat-Pump Experts | ApexFix',
+      description:
+        'Same-day washer dryer repair across Dubai. Solving no-heat, damp clothes, condenser clogs, and thermal sensor faults with genuine OEM parts and a 90-day warranty.',
+    },
     sectionOrder: ['hero', 'types', 'overview', 'process', 'faults', 'closing'],
     hero: {
       icon: RefreshCw,
@@ -387,6 +397,11 @@ export const SERVICE_PAGES = {
     id: 'cooking-range-repair',
     serviceTitle: 'Cooking Range Repair',
     route: '#/cooking-range-repair',
+    seo: {
+      title: 'Cooking Range & Gas Oven Repair in Dubai — Safety Certified | ApexFix',
+      description:
+        'Trusted gas, electric, and induction cooking range repair in Dubai. Ignition, thermocouple, thermostat, and hob diagnostics for Smeg, Teka, Elba, and Bosch.',
+    },
     sectionOrder: ['hero', 'faults', 'process', 'overview', 'types', 'closing'],
     hero: {
       icon: Flame,
@@ -569,6 +584,11 @@ export const SERVICE_PAGES = {
     id: 'dishwasher-repair',
     serviceTitle: 'Dishwasher Repair',
     route: '#/dishwasher-repair',
+    seo: {
+      title: 'Dishwasher Repair in Dubai — Built-In & Freestanding Service | ApexFix',
+      description:
+        'Fast dishwasher repair in Dubai for E15/E24 errors, drainage blockages, leaks, and heating pump faults across Bosch, Siemens, Miele, and Teka.',
+    },
     sectionOrder: ['hero', 'process', 'types', 'faults', 'overview', 'closing'],
     hero: {
       icon: Utensils,
@@ -751,6 +771,11 @@ export const SERVICE_PAGES = {
     id: 'fridge-repair',
     serviceTitle: 'Fridge Repair',
     route: '#/fridge-repair',
+    seo: {
+      title: '24/7 Fridge & Freezer Repair in Dubai — Rapid Cooling Fix | ApexFix',
+      description:
+        'Emergency 24/7 refrigerator repair in Dubai. Inverter compressor testing, eco R600a/R134a gas refilling, and thermostat repair with a 90-day written warranty.',
+    },
     sectionOrder: ['hero', 'overview', 'types', 'faults', 'process', 'closing'],
     hero: {
       icon: Snowflake,
@@ -933,6 +958,11 @@ export const SERVICE_PAGES = {
     id: 'home-appliances-repair',
     serviceTitle: 'Home Appliances Repair',
     route: '#/home-appliances-repair',
+    seo: {
+      title: 'Home Appliances Repair in Dubai — Built-In Kitchen Suite Care | ApexFix',
+      description:
+        'Complete home appliance repair in Dubai for built-in microwaves, coffee machines, cooker hoods, and wine coolers. One trusted visit with a 90-day warranty.',
+    },
     sectionOrder: ['hero', 'types', 'faults', 'overview', 'process', 'closing'],
     hero: {
       icon: Wrench,

@@ -270,3 +270,15 @@
     right: 10px;
   }
 }
+
+@media (max-width: 540px) {
+  .hero-floating-card {
+    position: static;
+    margin-top: 0.75rem;
+    width: 100%;
+  }
+
+  .hero-cta-row .track-btn {
+    width: 100%;
+  }
+}

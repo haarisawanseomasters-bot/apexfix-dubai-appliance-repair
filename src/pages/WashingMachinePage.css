@@ -583,4 +583,15 @@
   .fault-card-split {
     grid-template-columns: 1fr;
   }
+
+  .washer-flush-badge {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .washer-safety-callout {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }

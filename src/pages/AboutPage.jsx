@@ -53,19 +53,19 @@ export default function AboutPage({ onNavigate }) {
           <div className="hero-content">
             <div className="eyebrow-pill hero-anim">
               <Clock size={14} aria-hidden="true" />
-              <span>DED Licensed Since 2014 • 18,400+ Dubai Repairs</span>
+              <span>Trusted Since 2014 • DED-Licensed Dubai Engineers</span>
             </div>
 
             <h1 className="hero-title hero-anim">
-              Dubai’s Certified
+              Dubai’s Trusted
               <br />
               <span className="text-cyan">Appliance Engineers</span>
             </h1>
 
             <p className="hero-subtitle hero-anim">
-              Founded in Al Quoz, Dubai in 2014, ApexFix Dubai delivers punctual, uniformed,
-              and factory-grade appliance repair across every Dubai community using genuine
-              OEM parts and a 90-day written warranty.
+              Founded in Al Quoz, Dubai in 2014, ApexFix Dubai pairs punctual, in-house
+              technicians with genuine OEM spare parts and a written 90-day warranty—so
+              homeowners across Dubai can book with complete confidence.
             </p>
 
             <div className="hero-cta-row hero-anim">
@@ -210,15 +210,15 @@ export default function AboutPage({ onNavigate }) {
               </h2>
 
               <p className="about-story-lead">
-                Founded in Al Quoz, Dubai in 2014, ApexFix Dubai was created to replace
-                unreliable callout technicians with punctual, uniformed, DED-licensed
-                appliance engineers.
+                Homeowners invite us into their kitchens and utility rooms expecting respect,
+                honesty, and lasting workmanship—and that is exactly how we built our
+                reputation across Dubai.
               </p>
 
               <p className="about-story-text">
-                Every service van carries genuine OEM spare parts for European and Asian
-                appliances so your washing machine, washer dryer, cooking range, dishwasher,
-                or French-door refrigerator is restored cleanly on the very first visit.
+                Every mobile workshop leaves our Al Quoz hub stocked with genuine OEM parts for
+                Bosch, Siemens, Miele, LG, Samsung, Smeg, and Teka. You always receive a clear
+                diagnostic explanation and fixed AED quote before any repair begins.
               </p>
 
               <div className="about-pillars-list">
