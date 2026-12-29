@@ -1,5 +1,7 @@
-import { ArrowRight, Award, CheckCircle2, Clock, ShieldCheck, Star, Wrench } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Clock, ShieldCheck, Star, Wrench } from 'lucide-react';
 import TrackButton from '../components/TrackButton';
+import { BRAND } from '../data/siteData';
+import '../sections/HeroSection.css';
 import './AboutPage.css';
 
 const PILLARS = [
@@ -41,37 +43,32 @@ const WORKFLOW_STEPS = [
 export default function AboutPage({ onNavigate }) {
   return (
     <main id="about-page-main">
-      {/* 1. Home-Style 2-Column Split Banner with New Generated Team Image */}
-      <section className="about-page-banner">
-        <div className="about-banner-glow" aria-hidden="true" />
-        <div className="container about-banner-grid">
-          <div className="about-banner-content">
-            <nav className="about-breadcrumb" aria-label="Breadcrumb">
-              <a
-                href="#/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate?.('#/');
-                }}
-              >
-                Home
-              </a>
-              <span aria-hidden="true">/</span>
-              <span className="crumb-current">About Us</span>
-            </nav>
+      {/* 1. Exact Home-Style Banner with Updated About Us Heading, Description & Team Image */}
+      <section className="section-light hero-section hero-counter-bg">
+        <div className="hero-bg-glow hero-glow-1" aria-hidden="true" />
+        <div className="hero-bg-glow hero-glow-2" aria-hidden="true" />
+        <div className="hero-grid-pattern" aria-hidden="true" />
 
-            <h1 className="about-banner-title">
+        <div className="container hero-grid">
+          <div className="hero-content">
+            <div className="eyebrow-pill hero-anim">
+              <Clock size={14} aria-hidden="true" />
+              <span>DED Licensed Since 2014 • 18,400+ Dubai Repairs</span>
+            </div>
+
+            <h1 className="hero-title hero-anim">
               Dubai’s Certified
               <br />
               <span className="text-cyan">Appliance Engineers</span>
             </h1>
 
-            <p className="about-banner-subtitle">
-              Since 2014, ApexFix Dubai has set the benchmark for punctual, uniformed, and
-              factory-grade home appliance repair across every Dubai community.
+            <p className="hero-subtitle hero-anim">
+              Founded in Al Quoz, Dubai in 2014, ApexFix Dubai delivers punctual, uniformed,
+              and factory-grade appliance repair across every Dubai community using genuine
+              OEM parts and a 90-day written warranty.
             </p>
 
-            <div className="about-banner-actions">
+            <div className="hero-cta-row hero-anim">
               <TrackButton
                 href="#/#booking-areas"
                 variant="primary"
@@ -84,57 +81,96 @@ export default function AboutPage({ onNavigate }) {
                 <ArrowRight size={18} aria-hidden="true" />
               </TrackButton>
               <TrackButton
-                href="#about-story"
+                href={`tel:${BRAND.phone.replace(/\s+/g, '')}`}
                 variant="outline-dark"
-                onClick={(e) => {
-                  e.preventDefault();
-                  const el = document.getElementById('about-story');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }}
               >
-                <span>Our Standards</span>
+                <span>Call {BRAND.phone}</span>
               </TrackButton>
             </div>
 
-            <div className="about-banner-trust">
-              <span>
-                <CheckCircle2 size={16} className="text-cyan" aria-hidden="true" />
-                DED Licensed Team
-              </span>
-              <span>
-                <ShieldCheck size={16} className="text-gold" aria-hidden="true" />
-                18,400+ Repairs
-              </span>
-              <span>
-                <Star size={16} className="text-gold" aria-hidden="true" />
-                4.9/5 Dubai Rating
-              </span>
+            <div className="hero-trust-row hero-anim">
+              <div className="trust-item">
+                <CheckCircle2 size={18} className="text-cyan" aria-hidden="true" />
+                <span>In-House Engineers</span>
+              </div>
+              <div className="trust-item">
+                <ShieldCheck size={18} className="text-gold" aria-hidden="true" />
+                <span>90-Day Written Warranty</span>
+              </div>
+              <div className="trust-item">
+                <Star size={18} className="text-gold" aria-hidden="true" />
+                <span>4.9/5 Dubai Rating</span>
+              </div>
             </div>
           </div>
 
-          <div className="about-banner-visual">
-            <div className="about-banner-rings" aria-hidden="true">
-              <span className="ring ring-a" />
-              <span className="ring ring-b" />
+          <div className="hero-visual">
+            <div className="hero-studio-rings" aria-hidden="true">
+              <span className="ring ring-1" />
+              <span className="ring ring-2" />
             </div>
 
-            <div className="about-banner-card parallax-hero">
+            <div className="hero-cutout-stage parallax-hero">
               <img
                 src="./images/about-banner-team.jpg"
-                alt="Two ApexFix Dubai engineers in black and copper-orange uniforms inside a luxury Dubai kitchen"
-                title="ApexFix Dubai Certified Engineering Team"
+                alt="Two certified ApexFix Dubai appliance repair engineers in black and copper-orange uniforms holding a diagnostic tablet in a luxury Dubai kitchen"
+                title="About ApexFix Dubai — Certified Appliance Engineering Team"
                 width="1280"
                 height="960"
-                className="about-banner-img"
+                className="hero-cutout-img about-hero-rounded"
               />
-              <div className="about-banner-float">
-                <Award size={22} aria-hidden="true" />
+
+              <div className="hero-floating-card hero-float-top">
+                <span className="wrench-badge-icon" aria-hidden="true">
+                  <Wrench size={18} />
+                </span>
                 <div>
                   <strong>12+ Years in Dubai</strong>
-                  <small>100% In-House Uniformed Engineers</small>
+                  <small>Al Quoz • Marina • Downtown • Deira</small>
+                </div>
+              </div>
+
+              <div className="hero-floating-card hero-float-bottom">
+                <div className="rating-badge">98% ★</div>
+                <div>
+                  <strong>First-Visit Fix Rate</strong>
+                  <small>100% Genuine OEM Spare Parts</small>
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* Scrolling Dubai Brands & Areas Marquee */}
+        <div className="hero-marquee-wrap" aria-label="Supported Brands and Dubai Communities">
+          <div className="hero-marquee-track">
+            {[
+              'BOSCH',
+              'SIEMENS',
+              'MIELE',
+              'SAMSUNG',
+              'LG',
+              'SMEG',
+              'WHIRLPOOL',
+              'TEKA',
+              'DUBAI MARINA',
+              'DOWNTOWN DUBAI',
+              'PALM JUMEIRAH',
+              'ARABIAN RANCHES',
+              'BOSCH',
+              'SIEMENS',
+              'MIELE',
+              'SAMSUNG',
+              'LG',
+              'SMEG',
+              'WHIRLPOOL',
+              'TEKA',
+            ].map((item, idx) => (
+              <span key={`${item}-${idx}`} className="marquee-item">
+                <span className="marquee-dot" aria-hidden="true" />
+                {item}
+              </span>
+            ))}
           </div>
         </div>
       </section>
