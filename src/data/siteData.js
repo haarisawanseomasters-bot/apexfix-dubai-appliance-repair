@@ -12,7 +12,7 @@ export const NAV_LINKS = [
   { label: 'Home', route: '#/' },
   { label: 'About Us', route: '#/about' },
   { label: 'Services', route: '#/#services', hasDropdown: true },
-  { label: 'Contact Us', route: '#/#booking-areas' },
+  { label: 'Contact Us', route: '#/contact' },
 ];
 
 export const SERVICES = [

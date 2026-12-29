@@ -16,6 +16,7 @@ import FaqsTestimonialsSection from './sections/FaqsTestimonialsSection';
 import Footer from './components/Footer';
 import AboutPage from './pages/AboutPage';
 import ServiceDetailPage from './pages/ServiceDetailPage';
+import ContactPage from './pages/ContactPage';
 import { SERVICE_PAGES } from './data/servicePagesData';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -34,8 +35,15 @@ const ABOUT_SEO = {
     'Meet ApexFix Dubai: 12+ years of trusted home appliance engineering in Dubai. In-house uniformed technicians, stocked mobile workshops, and a 90-day written warranty.',
 };
 
+const CONTACT_SEO = {
+  title: 'Contact ApexFix Dubai — Book Same-Day Appliance Repair | 123456790',
+  description:
+    'Contact ApexFix Dubai 24/7 for same-day washing machine, washer dryer, cooking range, dishwasher, and fridge repair across Dubai. Call 123456790 or book online.',
+};
+
 function parseRoute(hash) {
   if (hash === '#/about') return '#/about';
+  if (hash === '#/contact') return '#/contact';
   if (SERVICE_ROUTES.has(hash)) return hash;
   return '#/';
 }
@@ -64,6 +72,8 @@ export default function App() {
     const seo =
       currentRoute === '#/about'
         ? ABOUT_SEO
+        : currentRoute === '#/contact'
+        ? CONTACT_SEO
         : servicePage?.seo || HOME_SEO;
 
     document.title = seo.title;
@@ -120,6 +130,13 @@ export default function App() {
         name: seo.title,
         description: seo.description,
       });
+    } else if (currentRoute === '#/contact') {
+      schemaEl.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'ContactPage',
+        name: seo.title,
+        description: seo.description,
+      });
     } else {
       schemaEl.textContent = JSON.stringify({
         '@context': 'https://schema.org',
@@ -131,7 +148,11 @@ export default function App() {
   }, [currentRoute]);
 
   const handleNavigate = (targetRoute) => {
-    if (targetRoute === '#/about' || SERVICE_ROUTES.has(targetRoute)) {
+    if (
+      targetRoute === '#/about' ||
+      targetRoute === '#/contact' ||
+      SERVICE_ROUTES.has(targetRoute)
+    ) {
       window.location.hash = targetRoute;
       setCurrentRoute(targetRoute);
       if (lenisRef.current) {
@@ -336,6 +357,11 @@ export default function App() {
           <AboutPage onNavigate={handleNavigate} />
           <Footer onNavigate={handleNavigate} />
         </>
+      ) : currentRoute === '#/contact' ? (
+        <>
+          <ContactPage selectedService={selectedService} onNavigate={handleNavigate} />
+          <Footer onNavigate={handleNavigate} />
+        </>
       ) : SERVICE_ROUTES.has(currentRoute) ? (
         <>
           <ServiceDetailPage
@@ -349,7 +375,7 @@ export default function App() {
         <>
           <main id="main-content">
             <HeroSection />
-            <AboutSection />
+            <AboutSection onNavigate={handleNavigate} />
             <ServicesSection
               onSelectService={setSelectedService}
               onNavigate={handleNavigate}

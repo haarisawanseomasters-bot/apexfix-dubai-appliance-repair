@@ -8,7 +8,7 @@ const COUNTERS = [
   { target: 98, suffix: '%', label: 'FIRST-VISIT FIX RATE' },
 ];
 
-export default function AboutSection() {
+export default function AboutSection({ onNavigate }) {
   return (
     <section id="about" className="section-light about-section">
       {/* Reference Image 2 Layout: Two Oval Image Frames flanking Centered Content + Rotating Stamp */}
@@ -58,8 +58,17 @@ export default function AboutSection() {
             transparent diagnostics, and lasting OEM repairs.
           </p>
 
-          <TrackButton href="#services" variant="primary">
-            <span>Explore Our Services</span>
+          <TrackButton
+            href="#/about"
+            variant="primary"
+            onClick={(e) => {
+              if (onNavigate) {
+                e.preventDefault();
+                onNavigate('#/about');
+              }
+            }}
+          >
+            <span>About Our Dubai Team</span>
             <ArrowUpRight size={17} aria-hidden="true" />
           </TrackButton>
         </div>
@@ -88,7 +97,16 @@ export default function AboutSection() {
               Over a decade of in-home appliance maintenance in Dubai — backed by stocked
               service vans and a written 90-day warranty on every job.
             </p>
-            <a href="#booking-areas" className="counter-link">
+            <a
+              href="#/contact"
+              className="counter-link"
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('#/contact');
+                }
+              }}
+            >
               Book Same-Day Dispatch
             </a>
           </div>

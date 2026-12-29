@@ -72,7 +72,8 @@ export default function Header({ currentRoute = '#/', onNavigate }) {
           {NAV_LINKS.map((item) => {
             const isActive =
               (item.route === '#/' && (currentRoute === '#/' || currentRoute === '')) ||
-              (item.route === '#/about' && currentRoute === '#/about');
+              (item.route === '#/about' && currentRoute === '#/about') ||
+              (item.route === '#/contact' && currentRoute === '#/contact');
 
             if (item.hasDropdown) {
               return (
@@ -157,10 +158,10 @@ export default function Header({ currentRoute = '#/', onNavigate }) {
             <span>{BRAND.phone}</span>
           </a>
           <TrackButton
-            href="#/#booking-areas"
+            href="#/contact"
             variant="primary"
             className="header-cta"
-            onClick={(e) => handleLinkClick(e, '#/#booking-areas')}
+            onClick={(e) => handleLinkClick(e, '#/contact')}
           >
             <span>Book Repair</span>
             <ArrowUpRight size={17} aria-hidden="true" />
@@ -217,9 +218,9 @@ export default function Header({ currentRoute = '#/', onNavigate }) {
             </div>
           </div>
           <a
-            href="#/#booking-areas"
+            href="#/contact"
             className="mobile-nav-link"
-            onClick={(e) => handleLinkClick(e, '#/#booking-areas')}
+            onClick={(e) => handleLinkClick(e, '#/contact')}
           >
             Contact Us
           </a>

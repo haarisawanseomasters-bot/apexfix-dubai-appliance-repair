@@ -30,8 +30,12 @@ export default function ServiceDetailPage({
   const handleBookService = (e) => {
     e?.preventDefault();
     onSelectService?.(page.serviceTitle);
-    onNavigate?.('#/#booking-areas');
+    onNavigate?.('#/contact');
   };
+
+  const relatedServices = Object.values(SERVICE_PAGES).filter(
+    (s) => s.id !== page.id
+  );
 
   const renderSection = (key) => {
     switch (key) {
@@ -335,7 +339,7 @@ export default function ServiceDetailPage({
                 <h2>{page.closing.urgentTitle}</h2>
                 <p>{page.closing.urgentDesc}</p>
                 <TrackButton
-                  href="#/#booking-areas"
+                  href="#/contact"
                   variant="primary"
                   className="urgent-full-btn"
                   onClick={handleBookService}
@@ -350,6 +354,48 @@ export default function ServiceDetailPage({
                   Or call directly: {BRAND.phone}
                 </a>
               </aside>
+            </div>
+
+            {/* Site-wide Contextual Internal Links Strip */}
+            <div className="container related-services-strip reveal-up">
+              <div className="related-strip-head">
+                <strong>Explore Other Dubai Appliance Repair Services:</strong>
+                <a
+                  href="#/about"
+                  className="inline-seo-link"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate?.('#/about');
+                  }}
+                >
+                  About ApexFix Dubai →
+                </a>
+              </div>
+              <div className="related-links-pills">
+                {relatedServices.map((rel) => (
+                  <a
+                    key={rel.id}
+                    href={rel.route}
+                    className="related-pill-link"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate?.(rel.route);
+                    }}
+                  >
+                    {rel.serviceTitle} in Dubai
+                  </a>
+                ))}
+                <a
+                  href="#/contact"
+                  className="related-pill-link is-cta"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate?.('#/contact');
+                  }}
+                >
+                  Contact &amp; Book Now
+                </a>
+              </div>
             </div>
           </section>
         );

@@ -217,8 +217,62 @@ export default function AboutPage({ onNavigate }) {
 
               <p className="about-story-text">
                 Every mobile workshop leaves our Al Quoz hub stocked with genuine OEM parts for
-                Bosch, Siemens, Miele, LG, Samsung, Smeg, and Teka. You always receive a clear
-                diagnostic explanation and fixed AED quote before any repair begins.
+                Bosch, Siemens, Miele, LG, Samsung, Smeg, and Teka—covering{' '}
+                <a
+                  href="#/washing-machine-repair"
+                  className="inline-seo-link"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate?.('#/washing-machine-repair');
+                  }}
+                >
+                  washing machine repair
+                </a>
+                ,{' '}
+                <a
+                  href="#/washer-dryer-repair"
+                  className="inline-seo-link"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate?.('#/washer-dryer-repair');
+                  }}
+                >
+                  washer dryer repair
+                </a>
+                ,{' '}
+                <a
+                  href="#/cooking-range-repair"
+                  className="inline-seo-link"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate?.('#/cooking-range-repair');
+                  }}
+                >
+                  cooking range repair
+                </a>
+                ,{' '}
+                <a
+                  href="#/dishwasher-repair"
+                  className="inline-seo-link"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate?.('#/dishwasher-repair');
+                  }}
+                >
+                  dishwasher repair
+                </a>
+                , and{' '}
+                <a
+                  href="#/fridge-repair"
+                  className="inline-seo-link"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate?.('#/fridge-repair');
+                  }}
+                >
+                  24/7 fridge repair
+                </a>{' '}
+                across Dubai.
               </p>
 
               <div className="about-pillars-list">
@@ -239,14 +293,14 @@ export default function AboutPage({ onNavigate }) {
               </div>
 
               <TrackButton
-                href="#/#booking-areas"
+                href="#/contact"
                 variant="primary"
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate?.('#/#booking-areas');
+                  onNavigate?.('#/contact');
                 }}
               >
-                <span>Schedule a Dubai Visit</span>
+                <span>Contact &amp; Book Dubai Visit</span>
                 <ArrowRight size={17} aria-hidden="true" />
               </TrackButton>
             </div>
