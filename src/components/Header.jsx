@@ -96,10 +96,7 @@ export default function Header({ currentRoute = '#/', onNavigate }) {
                       <div className="mega-services-grid">
                         {DROPDOWN_SERVICES.map((service) => {
                           const Icon = SERVICE_ICONS[service.id] || Wrench;
-                          const target =
-                            service.id === 'washing-machine-repair'
-                              ? '#/washing-machine-repair'
-                              : '#/#services';
+                          const target = `#/${service.id}`;
                           return (
                             <a
                               key={service.id}
@@ -206,10 +203,7 @@ export default function Header({ currentRoute = '#/', onNavigate }) {
             </a>
             <div className="mobile-sublinks">
               {DROPDOWN_SERVICES.map((s) => {
-                const target =
-                  s.id === 'washing-machine-repair'
-                    ? '#/washing-machine-repair'
-                    : '#/#services';
+                const target = `#/${s.id}`;
                 return (
                   <a
                     key={s.id}

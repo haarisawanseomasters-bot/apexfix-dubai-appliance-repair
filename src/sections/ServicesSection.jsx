@@ -54,26 +54,18 @@ export default function ServicesSection({ onSelectService, onNavigate }) {
                 </ul>
 
                 <a
-                  href={
-                    service.id === 'washing-machine-repair'
-                      ? '#/washing-machine-repair'
-                      : '#booking-areas'
-                  }
+                  href={`#/${service.id}`}
                   className="service-link"
                   onClick={(e) => {
-                    if (service.id === 'washing-machine-repair' && onNavigate) {
+                    if (onNavigate) {
                       e.preventDefault();
-                      onNavigate('#/washing-machine-repair');
+                      onNavigate(`#/${service.id}`);
                     } else {
                       onSelectService?.(service.title);
                     }
                   }}
                 >
-                  <span>
-                    {service.id === 'washing-machine-repair'
-                      ? 'Explore Washing Machine Repair'
-                      : `Book ${service.title}`}
-                  </span>
+                  <span>Explore {service.title}</span>
                   <ArrowUpRight size={17} aria-hidden="true" />
                 </a>
               </div>

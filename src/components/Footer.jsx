@@ -39,10 +39,7 @@ export default function Footer({ onNavigate }) {
           <h4>Our Services</h4>
           <ul>
             {SERVICES.map((s) => {
-              const target =
-                s.id === 'washing-machine-repair'
-                  ? '#/washing-machine-repair'
-                  : '#/#services';
+              const target = `#/${s.id}`;
               return (
                 <li key={s.id}>
                   <a

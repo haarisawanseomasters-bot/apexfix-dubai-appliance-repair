@@ -15,13 +15,16 @@ import FocusBoxesSection from './sections/FocusBoxesSection';
 import FaqsTestimonialsSection from './sections/FaqsTestimonialsSection';
 import Footer from './components/Footer';
 import AboutPage from './pages/AboutPage';
-import WashingMachinePage from './pages/WashingMachinePage';
+import ServiceDetailPage from './pages/ServiceDetailPage';
+import { SERVICE_PAGES } from './data/servicePagesData';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
+const SERVICE_ROUTES = new Set(Object.keys(SERVICE_PAGES).map((id) => `#/${id}`));
+
 function parseRoute(hash) {
   if (hash === '#/about') return '#/about';
-  if (hash === '#/washing-machine-repair') return '#/washing-machine-repair';
+  if (SERVICE_ROUTES.has(hash)) return hash;
   return '#/';
 }
 
@@ -42,7 +45,7 @@ export default function App() {
   }, []);
 
   const handleNavigate = (targetRoute) => {
-    if (targetRoute === '#/about' || targetRoute === '#/washing-machine-repair') {
+    if (targetRoute === '#/about' || SERVICE_ROUTES.has(targetRoute)) {
       window.location.hash = targetRoute;
       setCurrentRoute(targetRoute);
       window.scrollTo({ top: 0, behavior: 'instant' });
@@ -233,9 +236,10 @@ export default function App() {
           <AboutPage onNavigate={handleNavigate} />
           <Footer onNavigate={handleNavigate} />
         </>
-      ) : currentRoute === '#/washing-machine-repair' ? (
+      ) : SERVICE_ROUTES.has(currentRoute) ? (
         <>
-          <WashingMachinePage
+          <ServiceDetailPage
+            serviceId={currentRoute.slice(2)}
             onNavigate={handleNavigate}
             onSelectService={setSelectedService}
           />
