@@ -176,14 +176,14 @@ export default function App() {
 
       gsap.utils.toArray('.reveal-up').forEach((el) => {
         gsap.from(el, {
-          y: 42,
+          y: 36,
           opacity: 0,
-          duration: 0.8,
+          duration: 0.7,
           ease: 'power3.out',
           clearProps: 'transform',
           scrollTrigger: {
             trigger: el,
-            start: 'top 86%',
+            start: 'top 96%',
             once: true,
           },
         });
@@ -191,14 +191,14 @@ export default function App() {
 
       gsap.utils.toArray('.reveal-left').forEach((el) => {
         gsap.from(el, {
-          x: -50,
+          x: -44,
           opacity: 0,
-          duration: 0.85,
+          duration: 0.75,
           ease: 'power3.out',
           clearProps: 'transform',
           scrollTrigger: {
             trigger: el,
-            start: 'top 85%',
+            start: 'top 96%',
             once: true,
           },
         });
@@ -206,14 +206,14 @@ export default function App() {
 
       gsap.utils.toArray('.reveal-right').forEach((el) => {
         gsap.from(el, {
-          x: 50,
+          x: 44,
           opacity: 0,
-          duration: 0.85,
+          duration: 0.75,
           ease: 'power3.out',
           clearProps: 'transform',
           scrollTrigger: {
             trigger: el,
-            start: 'top 85%',
+            start: 'top 96%',
             once: true,
           },
         });
@@ -229,7 +229,7 @@ export default function App() {
       {currentRoute === '#/about' ? (
         <>
           <AboutPage onNavigate={handleNavigate} />
-          <Footer />
+          <Footer onNavigate={handleNavigate} />
         </>
       ) : (
         <>
@@ -248,7 +248,7 @@ export default function App() {
             <FocusBoxesSection />
             <FaqsTestimonialsSection />
           </main>
-          <Footer />
+          <Footer onNavigate={handleNavigate} />
         </>
       )}
     </div>

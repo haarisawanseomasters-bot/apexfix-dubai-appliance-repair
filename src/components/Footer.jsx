@@ -2,12 +2,24 @@ import { Clock, Mail, MapPin, PhoneCall, Wrench } from 'lucide-react';
 import { BRAND, DUBAI_AREAS, SERVICES } from '../data/siteData';
 import './Footer.css';
 
-export default function Footer() {
+export default function Footer({ onNavigate }) {
+  const handleFooterNav = (e, route) => {
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate(route);
+    }
+  };
+
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
         <div className="footer-brand">
-          <a href="#hero" className="brand-logo" aria-label="ApexFix Dubai Home">
+          <a
+            href="#/"
+            className="brand-logo"
+            aria-label="ApexFix Dubai Home"
+            onClick={(e) => handleFooterNav(e, '#/')}
+          >
             <span className="brand-icon" aria-hidden="true">
               <Wrench size={20} strokeWidth={2.4} />
             </span>
@@ -28,7 +40,12 @@ export default function Footer() {
           <ul>
             {SERVICES.map((s) => (
               <li key={s.id}>
-                <a href="#services">{s.title}</a>
+                <a
+                  href="#/#services"
+                  onClick={(e) => handleFooterNav(e, '#/#services')}
+                >
+                  {s.title}
+                </a>
               </li>
             ))}
           </ul>
@@ -39,7 +56,12 @@ export default function Footer() {
           <ul>
             {DUBAI_AREAS.slice(0, 6).map((a) => (
               <li key={a.name}>
-                <a href="#booking-areas">{a.name}</a>
+                <a
+                  href="#/#booking-areas"
+                  onClick={(e) => handleFooterNav(e, '#/#booking-areas')}
+                >
+                  {a.name}
+                </a>
               </li>
             ))}
           </ul>
