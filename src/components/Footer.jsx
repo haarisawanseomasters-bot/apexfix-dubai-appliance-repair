@@ -38,16 +38,22 @@ export default function Footer({ onNavigate }) {
         <div className="footer-col">
           <h4>Our Services</h4>
           <ul>
-            {SERVICES.map((s) => (
-              <li key={s.id}>
-                <a
-                  href="#/#services"
-                  onClick={(e) => handleFooterNav(e, '#/#services')}
-                >
-                  {s.title}
-                </a>
-              </li>
-            ))}
+            {SERVICES.map((s) => {
+              const target =
+                s.id === 'washing-machine-repair'
+                  ? '#/washing-machine-repair'
+                  : '#/#services';
+              return (
+                <li key={s.id}>
+                  <a
+                    href={target}
+                    onClick={(e) => handleFooterNav(e, target)}
+                  >
+                    {s.title}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </div>
 

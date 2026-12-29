@@ -1,0 +1,513 @@
+.washer-hero-checklist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.5rem;
+}
+
+.washer-hero-checklist span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-dark-primary);
+}
+
+.washer-hero-img {
+  border-radius: var(--radius-xl);
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+  box-shadow: 0 26px 52px -14px rgba(15, 23, 42, 0.28);
+}
+
+/* 2. 50/50 Split Overview */
+.washer-overview-section {
+  background: #070e1a;
+}
+
+.washer-overview-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 540px;
+}
+
+.washer-overview-media {
+  position: relative;
+  overflow: hidden;
+}
+
+.washer-overview-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.washer-overview-content {
+  padding: clamp(2.5rem, 5vw, 4.5rem);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.washer-dark-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #fb923c;
+  margin-bottom: 0.75rem;
+}
+
+.washer-overview-content h2 {
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.washer-overview-lead {
+  color: var(--text-light-secondary);
+  margin-bottom: 1.75rem;
+  max-width: 52ch;
+}
+
+.washer-overview-points {
+  display: grid;
+  gap: 1rem;
+}
+
+.washer-ov-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.95rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.washer-ov-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(234, 88, 12, 0.18);
+  color: #fb923c;
+  flex-shrink: 0;
+}
+
+.washer-ov-card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+.washer-ov-card p {
+  font-size: 0.87rem;
+  color: var(--text-light-secondary);
+}
+
+/* 3. 6 Numbered Washer Faults */
+.washer-faults-section {
+  background-color: #ffffff;
+}
+
+.washer-sec-head {
+  margin-bottom: 2.75rem;
+}
+
+.washer-sec-head.center {
+  text-align: center;
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.washer-sec-head.center .section-subtitle {
+  margin-inline: auto;
+}
+
+.washer-faults-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+.washer-fault-card {
+  background: #f8fafc;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  transition: transform 0.28s ease, border-color 0.28s ease;
+}
+
+.washer-fault-card.is-warm {
+  background: #fff7ed;
+}
+
+.washer-fault-card:hover {
+  transform: translateY(-4px);
+  border-color: #ea580c;
+}
+
+.fault-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.fault-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.fault-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(234, 88, 12, 0.12);
+  color: #ea580c;
+  flex-shrink: 0;
+}
+
+.fault-title-wrap h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-dark-primary);
+}
+
+.fault-num {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #ea580c;
+}
+
+.fault-card-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.fault-card-split small {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #ea580c;
+  margin-bottom: 0.3rem;
+}
+
+.fault-card-split p {
+  font-size: 0.87rem;
+  color: var(--text-dark-secondary);
+}
+
+.washer-safety-callout {
+  margin-top: 1.75rem;
+  padding: 1rem 1.35rem;
+  border-radius: var(--radius-md);
+  background: #eef3f9;
+  border: 1px solid rgba(234, 88, 12, 0.25);
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.92rem;
+  color: var(--text-dark-primary);
+}
+
+/* 4. Machine Types */
+.washer-types-section {
+  background-color: #eef3f9;
+  background-image: radial-gradient(rgba(234, 88, 12, 0.09) 1.5px, transparent 1.5px);
+  background-size: 26px 26px;
+}
+
+.washer-types-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.washer-type-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-light-card);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.washer-type-card:hover {
+  transform: translateY(-6px);
+  border-color: #ea580c;
+}
+
+.type-img-wrap {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.type-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.washer-type-card:hover .type-img-wrap img {
+  transform: scale(1.06);
+}
+
+.type-card-body {
+  padding: 1.35rem;
+}
+
+.type-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.type-title-row h3 {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--text-dark-primary);
+}
+
+.type-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #ea580c;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.type-card-body p {
+  font-size: 0.9rem;
+  color: var(--text-dark-secondary);
+}
+
+/* 5. 3-Step Dark Process Band */
+.washer-process-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 1.75rem;
+  margin-bottom: 2.25rem;
+  border-bottom: 1px solid var(--border-dark);
+  flex-wrap: wrap;
+}
+
+.process-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  color: #fb923c;
+}
+
+.washer-process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.washer-process-col {
+  padding-right: 1.25rem;
+  border-right: 1px solid var(--border-dark);
+}
+
+.washer-process-col:last-child {
+  border-right: none;
+}
+
+.wp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.15rem;
+}
+
+.wp-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(234, 88, 12, 0.16);
+  color: #fb923c;
+}
+
+.wp-num {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.12);
+  line-height: 1;
+}
+
+.washer-process-col h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+
+.washer-process-col p {
+  font-size: 0.92rem;
+  color: var(--text-light-secondary);
+}
+
+/* 6. Closing FAQs & Urgent Booking Card */
+.washer-closing-section {
+  background-color: #ffffff;
+}
+
+.washer-closing-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.washer-faq-list {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+}
+
+.w-faq-item {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: #f8fafc;
+  overflow: hidden;
+}
+
+.w-faq-item.is-open {
+  border-color: rgba(234, 88, 12, 0.45);
+  background: #ffffff;
+}
+
+.w-faq-btn {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-dark-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.w-faq-toggle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(234, 88, 12, 0.12);
+  color: #ea580c;
+  flex-shrink: 0;
+}
+
+.w-faq-answer {
+  padding: 0 1.25rem 1.2rem;
+  font-size: 0.93rem;
+  color: var(--text-dark-secondary);
+  line-height: 1.6;
+}
+
+.washer-urgent-card {
+  background: #eef3f9;
+  border: 1px solid rgba(234, 88, 12, 0.25);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.75rem, 3.5vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.urgent-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: #0f172a;
+  color: #fb923c;
+}
+
+.urgent-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #ea580c;
+}
+
+.washer-urgent-card h2 {
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text-dark-primary);
+}
+
+.washer-urgent-card p {
+  font-size: 0.95rem;
+  color: var(--text-dark-secondary);
+}
+
+.urgent-full-btn {
+  width: 100%;
+}
+
+.urgent-call-link {
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #0f172a;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 980px) {
+  .washer-overview-panel,
+  .washer-faults-grid,
+  .washer-types-grid,
+  .washer-process-grid,
+  .washer-closing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .washer-process-col {
+    border-right: none;
+    border-bottom: 1px solid var(--border-dark);
+    padding-bottom: 1.25rem;
+  }
+
+  .washer-process-col:last-child {
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 580px) {
+  .washer-hero-checklist,
+  .fault-card-split {
+    grid-template-columns: 1fr;
+  }
+}

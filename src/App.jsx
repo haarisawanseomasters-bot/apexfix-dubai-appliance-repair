@@ -15,11 +15,13 @@ import FocusBoxesSection from './sections/FocusBoxesSection';
 import FaqsTestimonialsSection from './sections/FaqsTestimonialsSection';
 import Footer from './components/Footer';
 import AboutPage from './pages/AboutPage';
+import WashingMachinePage from './pages/WashingMachinePage';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 function parseRoute(hash) {
   if (hash === '#/about') return '#/about';
+  if (hash === '#/washing-machine-repair') return '#/washing-machine-repair';
   return '#/';
 }
 
@@ -40,9 +42,9 @@ export default function App() {
   }, []);
 
   const handleNavigate = (targetRoute) => {
-    if (targetRoute === '#/about') {
-      window.location.hash = '#/about';
-      setCurrentRoute('#/about');
+    if (targetRoute === '#/about' || targetRoute === '#/washing-machine-repair') {
+      window.location.hash = targetRoute;
+      setCurrentRoute(targetRoute);
       window.scrollTo({ top: 0, behavior: 'instant' });
       return;
     }
@@ -231,12 +233,23 @@ export default function App() {
           <AboutPage onNavigate={handleNavigate} />
           <Footer onNavigate={handleNavigate} />
         </>
+      ) : currentRoute === '#/washing-machine-repair' ? (
+        <>
+          <WashingMachinePage
+            onNavigate={handleNavigate}
+            onSelectService={setSelectedService}
+          />
+          <Footer onNavigate={handleNavigate} />
+        </>
       ) : (
         <>
           <main id="main-content">
             <HeroSection />
             <AboutSection />
-            <ServicesSection onSelectService={setSelectedService} />
+            <ServicesSection
+              onSelectService={setSelectedService}
+              onNavigate={handleNavigate}
+            />
             <CtaBanner
               badge="90-Day Written Warranty"
               title="Same-Day Repair Across Every Dubai Community"

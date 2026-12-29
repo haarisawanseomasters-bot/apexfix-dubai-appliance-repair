@@ -96,13 +96,17 @@ export default function Header({ currentRoute = '#/', onNavigate }) {
                       <div className="mega-services-grid">
                         {DROPDOWN_SERVICES.map((service) => {
                           const Icon = SERVICE_ICONS[service.id] || Wrench;
+                          const target =
+                            service.id === 'washing-machine-repair'
+                              ? '#/washing-machine-repair'
+                              : '#/#services';
                           return (
                             <a
                               key={service.id}
-                              href="#/#services"
+                              href={target}
                               className="mega-service-item"
                               role="menuitem"
-                              onClick={(e) => handleLinkClick(e, '#/#services')}
+                              onClick={(e) => handleLinkClick(e, target)}
                             >
                               <span className="mega-item-icon" aria-hidden="true">
                                 <Icon size={17} />
@@ -201,15 +205,21 @@ export default function Header({ currentRoute = '#/', onNavigate }) {
               Services
             </a>
             <div className="mobile-sublinks">
-              {DROPDOWN_SERVICES.map((s) => (
-                <a
-                  key={s.id}
-                  href="#/#services"
-                  onClick={(e) => handleLinkClick(e, '#/#services')}
-                >
-                  {s.title}
-                </a>
-              ))}
+              {DROPDOWN_SERVICES.map((s) => {
+                const target =
+                  s.id === 'washing-machine-repair'
+                    ? '#/washing-machine-repair'
+                    : '#/#services';
+                return (
+                  <a
+                    key={s.id}
+                    href={target}
+                    onClick={(e) => handleLinkClick(e, target)}
+                  >
+                    {s.title}
+                  </a>
+                );
+              })}
             </div>
           </div>
           <a

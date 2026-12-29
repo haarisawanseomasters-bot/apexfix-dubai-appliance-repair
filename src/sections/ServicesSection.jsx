@@ -2,7 +2,7 @@ import { ArrowUpRight, CheckCircle2, Settings } from 'lucide-react';
 import { SERVICES } from '../data/siteData';
 import './ServicesSection.css';
 
-export default function ServicesSection({ onSelectService }) {
+export default function ServicesSection({ onSelectService, onNavigate }) {
   return (
     <section id="services" className="section-light services-section">
       <div className="container">
@@ -54,11 +54,26 @@ export default function ServicesSection({ onSelectService }) {
                 </ul>
 
                 <a
-                  href="#booking-areas"
+                  href={
+                    service.id === 'washing-machine-repair'
+                      ? '#/washing-machine-repair'
+                      : '#booking-areas'
+                  }
                   className="service-link"
-                  onClick={() => onSelectService?.(service.title)}
+                  onClick={(e) => {
+                    if (service.id === 'washing-machine-repair' && onNavigate) {
+                      e.preventDefault();
+                      onNavigate('#/washing-machine-repair');
+                    } else {
+                      onSelectService?.(service.title);
+                    }
+                  }}
                 >
-                  <span>Book {service.title}</span>
+                  <span>
+                    {service.id === 'washing-machine-repair'
+                      ? 'Explore Washing Machine Repair'
+                      : `Book ${service.title}`}
+                  </span>
                   <ArrowUpRight size={17} aria-hidden="true" />
                 </a>
               </div>
