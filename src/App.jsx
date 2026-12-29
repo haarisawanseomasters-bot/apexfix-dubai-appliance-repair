@@ -227,7 +227,10 @@ export default function App() {
       <Header currentRoute={currentRoute} onNavigate={handleNavigate} />
 
       {currentRoute === '#/about' ? (
-        <AboutPage onNavigate={handleNavigate} />
+        <>
+          <AboutPage onNavigate={handleNavigate} />
+          <Footer />
+        </>
       ) : (
         <>
           <main id="main-content">

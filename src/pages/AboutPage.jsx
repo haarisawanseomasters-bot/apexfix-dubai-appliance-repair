@@ -1,4 +1,4 @@
-import { Award, CheckCircle2, Clock, ShieldCheck, Wrench } from 'lucide-react';
+import { ArrowRight, Award, CheckCircle2, Clock, ShieldCheck, Star, Wrench } from 'lucide-react';
 import TrackButton from '../components/TrackButton';
 import './AboutPage.css';
 
@@ -41,52 +41,123 @@ const WORKFLOW_STEPS = [
 export default function AboutPage({ onNavigate }) {
   return (
     <main id="about-page-main">
-      {/* 1. Dedicated About Us Banner */}
+      {/* 1. Home-Style 2-Column Split Banner with New Generated Team Image */}
       <section className="about-page-banner">
-        <div className="container about-banner-inner">
-          <nav className="about-breadcrumb" aria-label="Breadcrumb">
-            <a
-              href="#/"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate?.('#/');
-              }}
-            >
-              Home
-            </a>
-            <span aria-hidden="true">/</span>
-            <span className="crumb-current">About Us</span>
-          </nav>
+        <div className="about-banner-glow" aria-hidden="true" />
+        <div className="container about-banner-grid">
+          <div className="about-banner-content">
+            <nav className="about-breadcrumb" aria-label="Breadcrumb">
+              <a
+                href="#/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate?.('#/');
+                }}
+              >
+                Home
+              </a>
+              <span aria-hidden="true">/</span>
+              <span className="crumb-current">About Us</span>
+            </nav>
 
-          <h1 className="about-banner-title">
-            About <span className="text-cyan">ApexFix Dubai</span>
-          </h1>
-          <p className="about-banner-subtitle">
-            Trusted by 18,400+ Dubai homeowners and property managers since 2014 for fast,
-            transparent, and factory-grade home appliance repair.
-          </p>
+            <h1 className="about-banner-title">
+              Dubai’s Certified
+              <br />
+              <span className="text-cyan">Appliance Engineers</span>
+            </h1>
+
+            <p className="about-banner-subtitle">
+              Since 2014, ApexFix Dubai has set the benchmark for punctual, uniformed, and
+              factory-grade home appliance repair across every Dubai community.
+            </p>
+
+            <div className="about-banner-actions">
+              <TrackButton
+                href="#/#booking-areas"
+                variant="primary"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate?.('#/#booking-areas');
+                }}
+              >
+                <span>Book Same-Day Technician</span>
+                <ArrowRight size={18} aria-hidden="true" />
+              </TrackButton>
+              <TrackButton
+                href="#about-story"
+                variant="outline-dark"
+                onClick={(e) => {
+                  e.preventDefault();
+                  const el = document.getElementById('about-story');
+                  if (el) el.scrollIntoView({ behavior: 'smooth' });
+                }}
+              >
+                <span>Our Standards</span>
+              </TrackButton>
+            </div>
+
+            <div className="about-banner-trust">
+              <span>
+                <CheckCircle2 size={16} className="text-cyan" aria-hidden="true" />
+                DED Licensed Team
+              </span>
+              <span>
+                <ShieldCheck size={16} className="text-gold" aria-hidden="true" />
+                18,400+ Repairs
+              </span>
+              <span>
+                <Star size={16} className="text-gold" aria-hidden="true" />
+                4.9/5 Dubai Rating
+              </span>
+            </div>
+          </div>
+
+          <div className="about-banner-visual">
+            <div className="about-banner-rings" aria-hidden="true">
+              <span className="ring ring-a" />
+              <span className="ring ring-b" />
+            </div>
+
+            <div className="about-banner-card parallax-hero">
+              <img
+                src="./images/about-banner-team.jpg"
+                alt="Two ApexFix Dubai engineers in black and copper-orange uniforms inside a luxury Dubai kitchen"
+                title="ApexFix Dubai Certified Engineering Team"
+                width="1280"
+                height="960"
+                className="about-banner-img"
+              />
+              <div className="about-banner-float">
+                <Award size={22} aria-hidden="true" />
+                <div>
+                  <strong>12+ Years in Dubai</strong>
+                  <small>100% In-House Uniformed Engineers</small>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 2. Distinct About Us Section (Different layout from Home Page About section) */}
-      <section className="section-light about-story-section">
+      {/* 2. Distinct About Us Story & Process Section */}
+      <section id="about-story" className="section-light about-story-section">
         <div className="container">
           <div className="about-story-grid">
             <div className="about-story-media reveal-left">
               <div className="about-story-frame">
                 <img
-                  src="./images/hero-technician.jpg"
-                  alt="ApexFix Dubai certified appliance engineering team in luxury Dubai residence"
-                  title="ApexFix Dubai — Certified Engineering Team"
+                  src="./images/service-fridge.jpg"
+                  alt="ApexFix Dubai technician diagnosing a built-in French-door refrigerator with a digital multimeter"
+                  title="Precision Appliance Diagnostics — ApexFix Dubai"
                   width="1280"
                   height="720"
                   className="about-story-img"
                 />
                 <div className="about-story-badge">
-                  <Award size={24} aria-hidden="true" />
+                  <ShieldCheck size={24} aria-hidden="true" />
                   <div>
-                    <strong>12+ Years</strong>
-                    <small>Serving Dubai Homes</small>
+                    <strong>98% First-Visit</strong>
+                    <small>Fix Rate Across Dubai</small>
                   </div>
                 </div>
               </div>
@@ -139,7 +210,8 @@ export default function AboutPage({ onNavigate }) {
                   onNavigate?.('#/#booking-areas');
                 }}
               >
-                <span>Book a Dubai Technician</span>
+                <span>Schedule a Dubai Visit</span>
+                <ArrowRight size={17} aria-hidden="true" />
               </TrackButton>
             </div>
           </div>
