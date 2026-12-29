@@ -17,6 +17,8 @@
 
 .washer-hero-copy {
   padding-block: clamp(3.5rem, 6vw, 5.25rem);
+  padding-left: max(1.25rem, calc((100vw - var(--container-max)) / 2 + 2.5rem));
+  padding-right: 1rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -42,8 +44,8 @@
   align-self: stretch;
   min-height: 440px;
   overflow: hidden;
-  border-left: 3px solid rgba(234, 88, 12, 0.45);
-  box-shadow: -16px 0 40px -12px rgba(15, 23, 42, 0.18);
+  border: none;
+  box-shadow: none;
 }
 
 .washer-hero-flush-img {
@@ -556,9 +558,12 @@
     grid-template-columns: 1fr;
   }
 
+  .washer-hero-copy {
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
   .washer-hero-visual-flush {
-    border-left: none;
-    border-top: 3px solid rgba(234, 88, 12, 0.45);
+    border: none;
     min-height: 360px;
   }
 

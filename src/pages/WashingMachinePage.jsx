@@ -168,7 +168,7 @@ export default function WashingMachinePage({ onNavigate, onSelectService }) {
         <div className="hero-bg-glow hero-glow-2" aria-hidden="true" />
         <div className="hero-grid-pattern" aria-hidden="true" />
 
-        <div className="container washer-hero-grid">
+        <div className="washer-hero-grid">
           <div className="washer-hero-copy">
             <div className="eyebrow-pill hero-anim">
               <WashingMachine size={14} aria-hidden="true" />
